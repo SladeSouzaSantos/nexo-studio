@@ -56,7 +56,7 @@
 }
 
 .nexo-quote-field select[data-highlighted="true"] {
-  animation: nexo-field-highlight calc(var(--ds-duration-normal) * 2) var(--ds-ease);
+  animation: nexo-field-highlight var(--ds-duration-normal) var(--ds-ease);
 }
 
 .nexo-quote-field textarea {
