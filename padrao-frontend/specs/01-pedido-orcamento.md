@@ -46,6 +46,8 @@ Para evitar duplicação documental nesta primeira entrega (site institucional d
 
 *Copywriting institucional e quadro de provas (Etapa 04 — aprovada em 2026-12-28):* o conteúdo publicável completo da Nexo Studio (Versão A refinada, com natureza demonstrativa explícita desde a abertura) e as notas internas de produto (incluindo a exigência de verificação prévia das alegações de desempenho, acessibilidade e comportamento funcional antes de qualquer publicação) estão em [01-pedido-orcamento-copy.md](01-pedido-orcamento-copy.md).
 
+*Direção visual e wireframes (Etapa 13 — aprovada em 2026-12-28):* o conceito visual, ritmo editorial entre seções (numeração apenas em sequências reais), composição autoral do Hero, `sticky` condicional seguro, verificação nas larguras intermediárias `1024px` e `1279px`, wireframes anotados e critérios visuais testáveis (`CV01`–`CV05`, ainda não executados) estão em [01-pedido-orcamento-direcao-visual.md](01-pedido-orcamento-direcao-visual.md).
+
 ### Classificação das informações (confirmado × hipótese × pendência)
 
 - **Confirmado e aprovado (fontes locais + aprovações `DEC-01`–`DEC-07` em 2026-12-28):**
