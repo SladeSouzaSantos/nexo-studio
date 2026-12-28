@@ -55,6 +55,7 @@ Esta cópia adapta a Skill oficial do **RepoCtx `v0.10.0`** (SrIruma, licença M
 
 ## Limitações conhecidas (`v0.10.0`)
 
+- **Marcadores mencionados no texto humano:** `generate` pode interpretar a sequência literal dos delimitadores dentro de uma frase como um bloco gerável, inclusive entre crases. Reproduzido em cópia isolada, onde o comando inseriu as tabelas tanto na frase quanto no bloco estrutural. No texto humano, use os nomes `repoctx:start` e `repoctx:end`, sem a sintaxe de comentário HTML. Confira o diff gerado em cópia isolada e preserve as instruções humanas.
 - **Escopo da checagem de comandos:** `repoctx audit` valida comandos apenas quando há marcadores `<!-- repoctx:start -->` / `<!-- repoctx:end -->` com tabela de comandos (sem marcadores, reporta `commands check skipped` e audita apenas caminhos).
 - **Dependências em `node_modules/`:** referências geradas pelo Next.js (ex.: `node_modules/next/dist/docs/`) passam quando `node_modules/` está instalado localmente, mas aparecem como `stale path` em clones limpos sem `npm install` prévio (use `--since` ou rode após `npm install`).
 - **`--dry-run` sem diff textual:** `generate --dry-run` informa apenas `would update AGENTS.md`; produza o diff em cópia isolada antes de pedir aprovação.

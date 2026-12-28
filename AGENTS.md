@@ -22,9 +22,9 @@ React + Next.js + TypeScript + Tailwind CSS 4. Consulte README.md e phasscode.js
 
 A skill padrao-frontend 2.3 está em .agents/skills/padrao-frontend/SKILL.md. Use-a para a etapa solicitada, se o agente suportar skills. Priorize as instruções, briefings, prompts, specs, auditorias e decisões aprovadas deste repositório. Use as referências da skill apenas como complemento ou quando faltar o equivalente local. Se houver divergência não autorizada, registre a pendência; não sobrescreva as decisões do produto.
 
-Contextify 0.3.5 está incluído localmente. Recomende init após preparação do repositório e check diante de mudança técnica relevante. Use node padrao-frontend/qa/verificar-contexto.mjs conforme roteiro; init, update, accept e hooks exigem aprovação explícita. Mantenha toda interação com a pessoa em pt-BR, mesmo ao usar ferramentas externas.
+Contextify 0.3.5 está incluído como opção. No Windows nativo, use RepoCtx para verificar mudanças técnicas relevantes enquanto persistir a incompatibilidade conhecida do Contextify. Use node padrao-frontend/qa/verificar-contexto.mjs conforme roteiro; init, update, accept e hooks exigem aprovação explícita. Mantenha toda interação com a pessoa em pt-BR, mesmo ao usar ferramentas externas.
 
-No Windows, o RepoCtx 0.10.0 (`npm run qa:contexto:repoctx`, usando `.tools/repoctx.exe` ou `REPOCTX_BIN` com validação SHA-256 e skill em `.agents/skills/repoctx/SKILL.md`) é o provedor preferencial de verificação de contexto técnico, mantendo o Contextify 0.3.5 como ferramenta opcional com suas instruções, scripts e `qa:contexto` preservados. Execute a auditoria após `npm install` quando `AGENTS.md` contiver referências a `node_modules/`. Toda alteração no bloco `<!-- repoctx:start -->` / `<!-- repoctx:end -->` exige apresentação prévia do diff e aprovação explícita, preservando integralmente as instruções humanas e os blocos do Next.js.
+No Windows, o RepoCtx 0.10.0 (`npm run qa:contexto:repoctx`, usando `.tools/repoctx.exe` ou `REPOCTX_BIN` com validação SHA-256 e skill em `.agents/skills/repoctx/SKILL.md`) é o provedor preferencial de verificação de contexto técnico, mantendo o Contextify 0.3.5 como ferramenta opcional com suas instruções, scripts e `qa:contexto` preservados. Execute a auditoria após `npm install` quando `AGENTS.md` contiver referências a `node_modules/`. Toda alteração no bloco delimitado por `repoctx:start` e `repoctx:end` exige apresentação prévia do diff e aprovação explícita, preservando integralmente as instruções humanas e os blocos do Next.js.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
@@ -51,14 +51,16 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 |---|---|
 | `npm run build` | `package.json` |
 | `npm run dev` | `package.json` |
+| `npm run lint` | `package.json` |
 | `npm run preview` | `package.json` |
 | `npm run qa:base` | `package.json` |
 | `npm run qa:contexto` | `package.json` |
 | `npm run qa:contexto:repoctx` | `package.json` |
+| `npm run typecheck` | `package.json` |
 
 ## Modules
 
 | Module | Language | Dependencies |
 |---|---|---|
-| `package.json` | JavaScript/TypeScript | @tailwindcss/postcss, @types/node, @types/react, @types/react-dom, next, postcss, react, react-dom, tailwindcss, typescript |
+| `package.json` | JavaScript/TypeScript | @tailwindcss/postcss, @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, next, postcss, react, react-dom, tailwindcss, typescript |
 <!-- repoctx:end -->
