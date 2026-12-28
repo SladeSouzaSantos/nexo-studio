@@ -1,0 +1,127 @@
+{
+  "NEXO_SERVICO_SELECIONADO": {
+    "title": "Solução selecionada",
+    "message": "O campo Tipo de serviço foi preenchido com {servico}. Os demais dados preenchidos foram mantidos.",
+    "action_label": ""
+  },
+  "NEXO_PORTFOLIO_FICTICIO": {
+    "title": "Projetos demonstrativos fictícios",
+    "message": "Os exemplos exibidos são ilustrativos e servem apenas para demonstrar como estruturamos soluções digitais.",
+    "action_label": ""
+  },
+  "NEXO_TEMA_CLARO_ATIVO": {
+    "title": "Tema claro ativado",
+    "message": "Tema claro aplicado e salvo apenas neste navegador.",
+    "action_label": ""
+  },
+  "NEXO_TEMA_ESCURO_ATIVO": {
+    "title": "Tema escuro ativado",
+    "message": "Tema escuro aplicado e salvo apenas neste navegador.",
+    "action_label": ""
+  },
+  "NEXO_TEMA_CLARO_SESSAO": {
+    "title": "Tema claro ativado",
+    "message": "Tema claro aplicado apenas nesta visita. Não foi possível salvar a preferência neste navegador.",
+    "action_label": ""
+  },
+  "NEXO_TEMA_ESCURO_SESSAO": {
+    "title": "Tema escuro ativado",
+    "message": "Tema escuro aplicado apenas nesta visita. Não foi possível salvar a preferência neste navegador.",
+    "action_label": ""
+  },
+  "NEXO_PRIVACIDADE_LOCAL": {
+    "title": "Preenchimento local sem envio",
+    "message": "Os dados ficam só nesta página e somem ao recarregar. Não informe dados pessoais ou sensíveis nos campos livres.",
+    "action_label": ""
+  },
+  "NEXO_VALIDACAO_SUMARIO": {
+    "title": "Revise os campos antes de continuar",
+    "message": "Encontramos pendências no preenchimento. Use os links abaixo para corrigir cada campo; seus textos foram mantidos.",
+    "action_label": ""
+  },
+  "NEXO_ERRO_TIPO_SERVICO": {
+    "title": "Selecione o tipo de serviço",
+    "message": "Escolha uma das soluções disponíveis ou selecione Ainda não sei / Preciso definir.",
+    "action_label": ""
+  },
+  "NEXO_ERRO_OBJETIVO_VAZIO": {
+    "title": "Informe o objetivo do projeto",
+    "message": "Descreva em poucas palavras o que você precisa alcançar com este projeto.",
+    "action_label": ""
+  },
+  "NEXO_ERRO_OBJETIVO_TAMANHO": {
+    "title": "Ajuste o tamanho do objetivo",
+    "message": "Escreva o objetivo do projeto usando entre 5 e 140 caracteres.",
+    "action_label": ""
+  },
+  "NEXO_ERRO_DESCRICAO_VAZIA": {
+    "title": "Informe a descrição do projeto",
+    "message": "Conte o contexto e o que precisa construir, sem incluir dados pessoais ou sensíveis.",
+    "action_label": ""
+  },
+  "NEXO_ERRO_DESCRICAO_TAMANHO": {
+    "title": "Ajuste o tamanho da descrição",
+    "message": "Escreva a descrição do projeto usando entre 20 e 1.000 caracteres.",
+    "action_label": ""
+  },
+  "NEXO_ERRO_PRAZO_VAZIO": {
+    "title": "Selecione o prazo desejado",
+    "message": "Escolha uma faixa de prazo ou selecione Sem prazo definido / A combinar.",
+    "action_label": ""
+  },
+  "NEXO_RESUMO_VAZIO": {
+    "title": "Resumo ainda não gerado",
+    "message": "Preencha os campos do formulário e selecione Gerar resumo para revisar e copiar seu pedido.",
+    "action_label": "Gerar resumo"
+  },
+  "NEXO_RESUMO_PRONTO": {
+    "title": "Resumo do pedido pronto",
+    "message": "Confira os dados abaixo. Este resumo não foi enviado; copie o texto para usar no canal de sua escolha.",
+    "action_label": "Copiar resumo"
+  },
+  "NEXO_RESUMO_ATUALIZADO": {
+    "title": "Resumo atualizado",
+    "message": "As alterações do formulário foram aplicadas ao resumo. Confira o texto antes de copiar.",
+    "action_label": "Copiar resumo"
+  },
+  "NEXO_RESUMO_DESATUALIZADO": {
+    "title": "Resumo desatualizado",
+    "message": "Você alterou o formulário. Atualize o resumo para liberar a cópia com os dados mais recentes.",
+    "action_label": "Atualizar resumo"
+  },
+  "NEXO_COPIA_PENDENTE": {
+    "title": "Copiando resumo",
+    "message": "Aguarde a conclusão da cópia na área de transferência antes de iniciar uma nova tentativa.",
+    "action_label": ""
+  },
+  "NEXO_COPIA_BLOQUEADA_PENDENTE": {
+    "title": "Aguarde a cópia anterior",
+    "message": "Uma operação anterior na área de transferência ainda está em andamento. Aguarde a liberação para copiar este resumo.",
+    "action_label": ""
+  },
+  "NEXO_COPIA_SUCESSO": {
+    "title": "Resumo copiado",
+    "message": "Resumo copiado. O texto pode permanecer na área de transferência ou no histórico do dispositivo.",
+    "action_label": "Copiar resumo"
+  },
+  "NEXO_COPIA_FALHA": {
+    "title": "Falha na cópia automática",
+    "message": "Não foi possível concluir a cópia automática. Use o campo abaixo para selecionar e copiar o texto manualmente.",
+    "action_label": "Tentar novamente"
+  },
+  "NEXO_COPIA_MANUAL": {
+    "title": "Copie o resumo manualmente",
+    "message": "Selecione o texto abaixo e use Ctrl+C ou Cmd+C no computador, ou toque e segure no celular para escolher Copiar.",
+    "action_label": "Selecionar texto"
+  },
+  "NEXO_COPIA_INTERROMPIDA": {
+    "title": "Cópia anterior desconsiderada",
+    "message": "Os dados mudaram durante a cópia anterior. Atualize o resumo e copie novamente para garantir o texto atual.",
+    "action_label": ""
+  },
+  "NEXO_FORMULARIO_LIMPO": {
+    "title": "Formulário limpo",
+    "message": "Os campos, erros e resumo foram apagados. Você pode iniciar um novo pedido de orçamento quando quiser.",
+    "action_label": ""
+  }
+}
