@@ -223,12 +223,19 @@ Para evitar duplicação documental nesta primeira entrega (site institucional d
 
 ### Linha de base verificada (somente leitura)
 
-- **Revisão Git:** branch `dev`, commit base `4710466` (sem implementação da Nexo Studio ainda; página inicial contém apenas o template demonstrativo inicial).
-- **Ambiente local verificado:** Node.js `v24.24.0`, npm `11.21.3`, Python `3.13.17`.
-- **Dependências:** declaradas em `package.json` (`react ^19.2.0`, `react-dom ^19.2.0`, `next ^16.0.0`, `typescript ~5.9.3`, `tailwindcss ^4.1.0`), ainda não instaladas (`node_modules` e lockfile ausentes).
+- **Revisão Git:** branch `dev`, último commit `d9cf7d5`, com alterações locais preservadas (`AGENTS.md` com blocos automáticos do Next.js 16.5.3, `.gitignore`, `src/app/page.tsx` e `package-lock.json`).
+- **Ambiente local verificado:** Windows AMD64, Node.js `v24.24.0`, npm `11.21.3`, Python `3.13.17`.
+- **Dependências efetivamente instaladas (`node_modules/` + `package-lock.json` em 2026-12-28):**
+  - `next@16.5.3`, `react@19.3.1`, `react-dom@19.3.1`, `typescript@5.9.3`
+  - `tailwindcss@4.3.5`, `@tailwindcss/postcss@4.3.5`, `postcss@8.5.35`
+  - `@types/react@19.3.4`, `@types/react-dom@19.3.0`, `@types/node@24.19.5`
 - **`node padrao-frontend/qa/verificar.mjs`:** passou na linha de base documental (`OK · 13 pares de prompts · 6 mensagens · 36 pares de contraste. Revisão manual pendente para o produto.`).
 - **`node padrao-frontend/qa/verificar-contexto.mjs`:** `Contexto técnico: pendente · Contextify init (recomendado) após revisar o projeto e aprovar o diff. Nenhum arquivo foi modificado.`
-- **Decisão registrada sobre Contextify 0.3.5 (aprovada em 2026-12-28):** não inicializar o Contextify no Windows nativo enquanto persistir a incompatibilidade upstream em `ctxlib.py` (`os.path.join` gerando `\` recusado por `safe_path`). Scripts upstream e hashes de integridade preservados sem alteração e sem hooks. Conferência manual das referências técnicas adotada como alternativa; limitação registrada sem bloquear o desenvolvimento; o contexto técnico **não** deve ser declarado como verificado automaticamente.
+- **Decisão registrada sobre Contextify 0.3.5 (aprovada em 2026-12-28):** não inicializar o Contextify no Windows nativo enquanto persistir a incompatibilidade upstream em `ctxlib.py` (`os.path.join` gerando `\` recusado por `safe_path`). Scripts upstream e hashes de integridade preservados sem alteração e sem hooks.
+- **Experimento independente com RepoCtx `v0.10.0` (Windows AMD64, 2026-12-28):**
+  - Binário nativo validado isoladamente (`SHA256 = 0653250d980696a4e97357737a1049d8383aecdc5e78275ae77aaff85387dd28`), bateria `T-R01`–`T-R08` executada em clone temporário fora do workspace com aprovação em execução nativa sem WSL, detecção de manifest/scripts/10 deps, preservação byte a byte das 43 linhas de `AGENTS.md`, detecção de comando fantasma e caminho obsoleto (inclusive incremental via `--since HEAD`).
+  - Auditoria somente leitura no projeto principal (`repoctx audit . --check --json`): `score 100/100`, `passed: true`, `paths: all referenced paths exist`, `commands: no repoctx markers; commands check skipped`.
+  - Skill adaptada instalada em `.agents/skills/repoctx/` (`LICENSE`, `ORIGEM.md`, `SKILL.md` em pt-BR). Nenhuma escrita aplicada a `AGENTS.md` nem a `verificar-contexto.mjs` (aguardando aprovação explícita).
 
 ### Avaliação de Contextify e MCPs disponíveis
 
