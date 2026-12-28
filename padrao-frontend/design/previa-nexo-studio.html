@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Nexo Studio · Prévia Visual do Design System (Etapa 06)</title>
+  <style>
+/* ==========================================================================
+   Nexo Studio · Design System Tokens (Etapa 06 · DEC-01)
+   Preserva padrao-frontend/design/tokens.css intacto e especializa o produto.
+   Fonte única de verdade dos tokens Nexo Studio: na Etapa 11, será migrada
+   para src/styles/nexo-tokens.css (ou referenciada em ponto único), sem
+   duplicar definições de tokens entre múltiplos arquivos.
+   Camadas: 1) Primitivos (--nexo-raw-*)  2) Semânticos (--ds-* / --nexo-*)
+            3) Componentes (--nexo-comp-*)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* 1. PRIMITIVOS — Neutros (Slate) */
+  --nexo-raw-white: #FFFFFF;
+  --nexo-raw-slate-50: #F8FAFC;
+  --nexo-raw-slate-100: #F1F5F9;
+  --nexo-raw-slate-200: #E2E8F0;
+  --nexo-raw-slate-300: #CBD5E1;
+  --nexo-raw-slate-400: #8B9BB4;
+  --nexo-raw-slate-500: #64748B;
+  --nexo-raw-slate-600: #475569;
+  --nexo-raw-slate-700: #2B3954;
+  --nexo-raw-slate-800: #1B2640;
+  --nexo-raw-slate-850: #131C31;
+  --nexo-raw-slate-900: #0F172A;
+  --nexo-raw-slate-950: #0B1120;
+
+  /* 1. PRIMITIVOS — Marca Azul-Violeta (Indigo Técnico) */
+  --nexo-raw-indigo-50: #EEF2FF;
+  --nexo-raw-indigo-200: #C7D2FE;
+  --nexo-raw-indigo-300: #A5B4FC;
+  --nexo-raw-indigo-400: #818CF8;
+  --nexo-raw-indigo-700: #4338CA;
+  --nexo-raw-indigo-800: #3730A3;
+  --nexo-raw-indigo-900: #312E81;
+  --nexo-raw-indigo-950: #231F4D;
+
+  /* 1. PRIMITIVOS — Semânticos */
+  --nexo-raw-green-50: #F0FDF4;
+  --nexo-raw-green-300: #86EFAC;
+  --nexo-raw-green-800: #166534;
+  --nexo-raw-green-950: #0F291E;
+
+  --nexo-raw-red-50: #FEF2F2;
+  --nexo-raw-red-300: #FCA5A5;
+  --nexo-raw-red-700: #B91C1C;
+  --nexo-raw-red-950: #33151A;
+
+  --nexo-raw-amber-50: #FFFBEB;
+  --nexo-raw-amber-300: #FCD34D;
+  --nexo-raw-amber-800: #92400E;
+  --nexo-raw-amber-950: #31230E;
+
+  --nexo-raw-blue-50: #EFF6FF;
+  --nexo-raw-blue-300: #93C5FD;
+  --nexo-raw-blue-700: #1D4ED8;
+  --nexo-raw-blue-950: #122645;
+
+  /* 2. SEMÂNTICOS — Cores (Tema Claro) */
+  --ds-background: var(--nexo-raw-slate-50);
+  --ds-surface: var(--nexo-raw-white);
+  --ds-foreground: var(--nexo-raw-slate-900);
+  --ds-muted: var(--nexo-raw-slate-600);
+  --ds-border: var(--nexo-raw-slate-300);
+  --ds-control-border: var(--nexo-raw-slate-500);
+  --ds-primary: var(--nexo-raw-indigo-700);
+  --ds-primary-hover: var(--nexo-raw-indigo-800);
+  --ds-primary-foreground: var(--nexo-raw-white);
+  --ds-focus-ring: var(--nexo-raw-indigo-700);
+  --ds-success: var(--nexo-raw-green-800);
+  --ds-error: var(--nexo-raw-red-700);
+  --ds-warning: var(--nexo-raw-amber-800);
+  --ds-info: var(--nexo-raw-blue-700);
+
+  /* Extensões semânticas Nexo Studio (Tema Claro) */
+  --nexo-surface-subtle: var(--nexo-raw-slate-100);
+  --nexo-surface-brand-tint: var(--nexo-raw-indigo-50);
+  --nexo-primary-active: var(--nexo-raw-indigo-900);
+  --nexo-brand-text: var(--nexo-raw-indigo-700);
+  --nexo-selected-border: var(--nexo-raw-indigo-700);
+  --nexo-success-bg: var(--nexo-raw-green-50);
+  --nexo-error-bg: var(--nexo-raw-red-50);
+  --nexo-warning-bg: var(--nexo-raw-amber-50);
+  --nexo-info-bg: var(--nexo-raw-blue-50);
+  --nexo-disabled-bg: var(--nexo-raw-slate-200);
+  --nexo-disabled-fg: var(--nexo-raw-slate-600);
+  --nexo-disabled-border: var(--nexo-raw-slate-500);
+
+  /* 2. SEMÂNTICOS — Tipografia */
+  --ds-font-sans: var(--font-geist, Geist), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ds-font-mono: var(--font-geist-mono, "Geist Mono"), ui-monospace, SFMono-Regular, Consolas, monospace;
+  --ds-leading-body: 1.6;
+  --ds-leading-title: 1.2;
+  --nexo-leading-display: 1.12;
+  --nexo-tracking-display: -0.03em;
+  --nexo-tracking-heading: -0.02em;
+  --nexo-tracking-eyebrow: 0.08em;
+
+  --ds-text-12: 0.75rem;
+  --ds-text-14: 0.875rem;
+  --ds-text-16: 1rem;
+  --ds-text-18: 1.125rem;
+  --ds-text-20: 1.25rem;
+  --ds-text-24: 1.5rem;
+  --ds-text-32: 2rem;
+  --ds-text-40: 2.5rem;
+  --nexo-text-display: clamp(2rem, 4.2vw, 3.25rem);
+  --nexo-text-section: clamp(1.5rem, 2.8vw, 2.25rem);
+
+  --ds-weight-400: 400;
+  --ds-weight-500: 500;
+  --ds-weight-600: 600;
+  --ds-weight-700: 700;
+
+  /* 2. SEMÂNTICOS — Espaçamento, Dimensões, Raios e Elevação */
+  --ds-space-4: 0.25rem;
+  --ds-space-8: 0.5rem;
+  --ds-space-12: 0.75rem;
+  --ds-space-16: 1rem;
+  --ds-space-24: 1.5rem;
+  --ds-space-32: 2rem;
+  --ds-space-48: 3rem;
+  --ds-space-64: 4rem;
+  --nexo-space-96: 6rem;
+  --nexo-space-128: 8rem;
+
+  --nexo-container-max: 75rem;
+  --nexo-prose-max: 62ch;
+  --nexo-header-height: 4rem;
+  --nexo-scroll-offset: 5.5rem;
+  --nexo-target-min: 2.75rem; /* 44px */
+  --nexo-target-faq: 3rem;    /* 48px */
+
+  --ds-radius-4: 0.25rem;
+  --ds-radius-8: 0.5rem;
+  --ds-radius-12: 0.75rem;
+  --ds-radius-16: 1rem;
+  --ds-radius-pill: 9999px;
+
+  --ds-shadow-overlay: 0 12px 32px rgb(15 23 42 / 0.12);
+  --nexo-shadow-subtle: 0 1px 2px rgb(15 23 42 / 0.06);
+
+  /* 2. SEMÂNTICOS — Movimento */
+  --ds-duration-fast: 120ms;
+  --ds-duration-normal: 180ms;
+  --ds-ease: cubic-bezier(0.2, 0, 0, 1);
+  --nexo-scroll-behavior: smooth;
+
+  /* 3. COMPONENTES — Tokens específicos */
+  --nexo-comp-focus-width: 3px;
+  --nexo-comp-focus-offset: 3px;
+  --nexo-comp-alert-stripe: 4px;
+  --nexo-comp-header-bg: var(--ds-surface);
+  --nexo-comp-header-border: var(--ds-border);
+  --nexo-comp-input-bg: var(--ds-surface);
+  --nexo-comp-input-border: var(--ds-control-border);
+  --nexo-comp-input-radius: var(--ds-radius-8);
+  --nexo-comp-button-radius: var(--ds-radius-8);
+  --nexo-comp-panel-bg: var(--ds-surface);
+  --nexo-comp-panel-border: var(--ds-border);
+  --nexo-comp-panel-radius: var(--ds-radius-16);
+  --nexo-comp-summary-bg: var(--nexo-surface-subtle);
+  --nexo-comp-badge-bg: var(--nexo-surface-brand-tint);
+  --nexo-comp-badge-fg: var(--nexo-brand-text);
+  --nexo-comp-badge-border: var(--nexo-selected-border);
+}
+
+/* Tema Escuro */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ds-background: var(--nexo-raw-slate-950);
+  --ds-surface: var(--nexo-raw-slate-850);
+  --ds-foreground: var(--nexo-raw-slate-50);
+  --ds-muted: var(--nexo-raw-slate-300);
+  --ds-border: var(--nexo-raw-slate-700);
+  --ds-control-border: var(--nexo-raw-slate-400);
+  --ds-primary: var(--nexo-raw-indigo-300);
+  --ds-primary-hover: var(--nexo-raw-indigo-200);
+  --ds-primary-foreground: var(--nexo-raw-slate-950);
+  --ds-focus-ring: var(--nexo-raw-indigo-300);
+  --ds-success: var(--nexo-raw-green-300);
+  --ds-error: var(--nexo-raw-red-300);
+  --ds-warning: var(--nexo-raw-amber-300);
+  --ds-info: var(--nexo-raw-blue-300);
+
+  --nexo-surface-subtle: var(--nexo-raw-slate-800);
+  --nexo-surface-brand-tint: var(--nexo-raw-indigo-950);
+  --nexo-primary-active: var(--nexo-raw-indigo-400);
+  --nexo-brand-text: var(--nexo-raw-indigo-300);
+  --nexo-selected-border: var(--nexo-raw-indigo-400);
+  --nexo-success-bg: var(--nexo-raw-green-950);
+  --nexo-error-bg: var(--nexo-raw-red-950);
+  --nexo-warning-bg: var(--nexo-raw-amber-950);
+  --nexo-info-bg: var(--nexo-raw-blue-950);
+  --nexo-disabled-bg: #1E293B;
+  --nexo-disabled-fg: var(--nexo-raw-slate-300);
+  --nexo-disabled-border: var(--nexo-raw-slate-400);
+
+  --ds-shadow-overlay: 0 14px 36px rgb(2 6 23 / 0.55);
+  --nexo-shadow-subtle: 0 1px 2px rgb(2 6 23 / 0.35);
+}
+
+/* Movimento Reduzido */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-fast: 0ms;
+    --ds-duration-normal: 0ms;
+    --nexo-scroll-behavior: auto;
+  }
+}
+
+/* Preferência de Maior Contraste */
+@media (prefers-contrast: more) {
+  :root {
+    --ds-border: #64748B;
+    --ds-control-border: #0F172A;
+    --ds-muted: #1E293B;
+    --nexo-comp-focus-width: 4px;
+  }
+  html[data-theme="dark"] {
+    --ds-border: #94A3B8;
+    --ds-control-border: #F8FAFC;
+    --ds-muted: #F1F5F9;
+    --nexo-comp-focus-width: 4px;
+  }
+}
+
+/* Alto Contraste do Sistema (Windows High Contrast / forced-colors) */
+@media (forced-colors: active) {
+  :root,
+  html[data-theme="dark"] {
+    --ds-background: Canvas;
+    --ds-surface: Canvas;
+    --ds-foreground: CanvasText;
+    --ds-muted: CanvasText;
+    --ds-border: ButtonBorder;
+    --ds-control-border: ButtonBorder;
+    --ds-primary: Highlight;
+    --ds-primary-hover: Highlight;
+    --nexo-primary-active: Highlight;
+    --ds-primary-foreground: HighlightText;
+    --ds-focus-ring: Highlight;
+    --ds-success: CanvasText;
+    --ds-error: CanvasText;
+    --ds-warning: CanvasText;
+    --ds-info: LinkText;
+    --nexo-surface-subtle: Canvas;
+    --nexo-surface-brand-tint: Canvas;
+    --nexo-brand-text: LinkText;
+    --nexo-selected-border: Highlight;
+    --nexo-success-bg: Canvas;
+    --nexo-error-bg: Canvas;
+    --nexo-warning-bg: Canvas;
+    --nexo-info-bg: Canvas;
+    --nexo-disabled-bg: Canvas;
+    --nexo-disabled-fg: GrayText;
+    --nexo-disabled-border: GrayText;
+    --ds-shadow-overlay: none;
+    --nexo-shadow-subtle: none;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: var(--nexo-scroll-behavior); }
+body {
+  margin: 0;
+  background: var(--ds-background);
+  color: var(--ds-foreground);
+  font: var(--ds-weight-400) var(--ds-text-16)/var(--ds-leading-body) var(--ds-font-sans);
+}
+a { color: var(--nexo-brand-text); text-underline-offset: 4px; }
+:focus-visible {
+  outline: var(--nexo-comp-focus-width) solid var(--ds-focus-ring);
+  outline-offset: var(--nexo-comp-focus-offset);
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -8rem;
+  background: var(--ds-surface);
+  color: var(--ds-foreground);
+  border: 2px solid var(--ds-focus-ring);
+  border-radius: var(--ds-radius-8);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  z-index: 20;
+}
+.skip:focus { top: 1rem; }
+
+.banner-demo {
+  background: var(--nexo-info-bg);
+  color: var(--ds-info);
+  border-bottom: 1px solid var(--ds-border);
+  padding: 0.65rem 1.25rem;
+  font-size: var(--ds-text-14);
+  font-weight: 600;
+  text-align: center;
+}
+
+header {
+  position: static;
+  background: var(--nexo-comp-header-bg);
+  border-bottom: 1px solid var(--nexo-comp-header-border);
+}
+@media (min-width: 1080px) and (min-height: 680px) {
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+}
+.header-inner {
+  width: min(100%, var(--nexo-container-max));
+  margin-inline: auto;
+  min-height: var(--nexo-header-height);
+  padding: 0.75rem clamp(1rem, 3vw, 2rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: var(--ds-weight-700);
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--ds-primary);
+  color: var(--ds-primary-foreground);
+  display: grid;
+  place-items: center;
+  font-family: var(--ds-font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+nav a {
+  color: var(--ds-foreground);
+  text-decoration: none;
+  padding: 0.55rem 0.75rem;
+  min-height: var(--nexo-target-min);
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--ds-radius-8);
+  font-size: var(--ds-text-14);
+  font-weight: var(--ds-weight-500);
+  transition: background-color var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease);
+}
+nav a:hover { background: var(--nexo-surface-brand-tint); color: var(--nexo-brand-text); }
+
+main {
+  width: min(100%, var(--nexo-container-max));
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 3vw, 2rem) 5rem;
+  overflow-wrap: anywhere;
+}
+section {
+  scroll-margin-top: var(--nexo-scroll-offset);
+  padding-block: clamp(2rem, 4vw, 3.25rem);
+  border-bottom: 1px solid var(--ds-border);
+}
+section:last-of-type { border-bottom: 0; }
+
+.eyebrow {
+  font-size: var(--ds-text-14);
+  font-weight: var(--ds-weight-600);
+  color: var(--nexo-brand-text);
+  letter-spacing: var(--nexo-tracking-eyebrow);
+  text-transform: uppercase;
+  margin: 0 0 0.75rem;
+}
+h1 {
+  margin: 0 0 1rem;
+  font-size: var(--nexo-text-display);
+  line-height: var(--nexo-leading-display);
+  letter-spacing: var(--nexo-tracking-display);
+  font-weight: var(--ds-weight-700);
+  max-width: 22ch;
+}
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: var(--nexo-text-section);
+  line-height: var(--ds-leading-title);
+  letter-spacing: var(--nexo-tracking-heading);
+  font-weight: var(--ds-weight-600);
+}
+h3 {
+  margin: 0 0 0.5rem;
+  font-size: var(--ds-text-20);
+  line-height: 1.3;
+  font-weight: var(--ds-weight-600);
+}
+p { margin: 0; max-width: var(--nexo-prose-max); color: var(--ds-muted); }
+p + p { margin-top: 0.75rem; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--nexo-target-min);
+  padding: 0.65rem 1.15rem;
+  border-radius: var(--nexo-comp-button-radius);
+  font: inherit;
+  font-weight: var(--ds-weight-600);
+  font-size: var(--ds-text-14);
+  cursor: pointer;
+  border: 1px solid var(--ds-control-border);
+  background: var(--ds-surface);
+  color: var(--ds-foreground);
+  transition: background-color var(--ds-duration-fast) var(--ds-ease), border-color var(--ds-duration-fast) var(--ds-ease), color var(--ds-duration-fast) var(--ds-ease);
+}
+.btn:hover { background: var(--nexo-surface-brand-tint); border-color: var(--nexo-selected-border); color: var(--nexo-brand-text); }
+.btn-primary {
+  background: var(--ds-primary);
+  color: var(--ds-primary-foreground);
+  border-color: transparent;
+}
+.btn-primary:hover { background: var(--ds-primary-hover); color: var(--ds-primary-foreground); border-color: transparent; }
+.btn-primary:active { background: var(--nexo-primary-active); }
+@media (forced-colors: active) {
+  .btn-primary,
+  .btn-primary:hover,
+  .btn-primary:active {
+    border-color: ButtonBorder;
+  }
+  .matrix-cell.selected {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .alert {
+    border-color: ButtonBorder;
+  }
+}
+.btn[aria-disabled="true"] {
+  background: var(--nexo-disabled-bg);
+  color: var(--nexo-disabled-fg);
+  border-color: var(--nexo-disabled-border);
+  cursor: not-allowed;
+}
+.btn[aria-pressed="true"] {
+  background: var(--nexo-surface-brand-tint);
+  border-color: var(--nexo-selected-border);
+  color: var(--nexo-brand-text);
+}
+
+.row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1.25rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+@media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--nexo-comp-panel-bg);
+  border: 1px solid var(--nexo-comp-panel-border);
+  border-radius: var(--nexo-comp-panel-radius);
+  padding: 1.25rem;
+  min-width: 0;
+}
+.panel-subtle { background: var(--nexo-surface-subtle); }
+
+.swatch {
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-12);
+  padding: 0.75rem;
+}
+.swatch-chip {
+  height: 60px;
+  border-radius: var(--ds-radius-8);
+  border: 1px solid var(--ds-border);
+  margin-bottom: 0.65rem;
+}
+.swatch strong { display: block; font-size: var(--ds-text-14); margin-bottom: 0.15rem; }
+.swatch code { display: block; font-family: var(--ds-font-mono); font-size: 0.78rem; color: var(--ds-muted); }
+
+.type-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--ds-border);
+  flex-wrap: wrap;
+}
+.type-row:first-child { border-top: 0; padding-top: 0; }
+.mono { font-family: var(--ds-font-mono); font-size: var(--ds-text-14); color: var(--ds-muted); }
+
+.space-row {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr 4.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--ds-border);
+}
+.space-row:first-child { border-top: 0; }
+.space-bar { height: 12px; background: var(--ds-primary); border-radius: 3px; max-width: 100%; }
+
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-16);
+  overflow: hidden;
+  background: var(--ds-surface);
+  margin-top: 1.5rem;
+}
+@media (max-width: 767px) { .matrix { grid-template-columns: 1fr; } }
+.matrix-cell {
+  padding: 1.5rem;
+  border-right: 1px solid var(--ds-border);
+  border-bottom: 1px solid var(--ds-border);
+}
+.matrix-cell.selected {
+  background: var(--nexo-surface-brand-tint);
+  box-shadow: inset 3px 0 0 var(--nexo-selected-border);
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--ds-radius-pill);
+  border: 1px solid var(--nexo-comp-badge-border);
+  background: var(--nexo-comp-badge-bg);
+  color: var(--nexo-comp-badge-fg);
+  font-size: var(--ds-text-14);
+  font-weight: var(--ds-weight-600);
+}
+
+.field { margin-top: 1rem; }
+.field label { display: block; font-weight: var(--ds-weight-600); margin-bottom: 0.25rem; }
+.field .hint { font-size: var(--ds-text-14); color: var(--ds-muted); margin-bottom: 0.45rem; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: var(--nexo-target-min);
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--nexo-comp-input-radius);
+  border: 1px solid var(--nexo-comp-input-border);
+  background: var(--nexo-comp-input-bg);
+  color: var(--ds-foreground);
+  font: inherit;
+}
+.field.has-error input { border: 2px solid var(--ds-error); }
+.field .error-msg {
+  color: var(--ds-error);
+  font-size: var(--ds-text-14);
+  font-weight: var(--ds-weight-600);
+  margin-top: 0.35rem;
+}
+
+.alert {
+  border-radius: var(--ds-radius-12);
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--ds-border);
+  border-left-width: var(--nexo-comp-alert-stripe);
+  margin-top: 1rem;
+}
+.alert strong { display: block; margin-bottom: 0.25rem; }
+.alert-info { background: var(--nexo-info-bg); border-left-color: var(--ds-info); color: var(--ds-info); }
+.alert-success { background: var(--nexo-success-bg); border-left-color: var(--ds-success); color: var(--ds-success); }
+.alert-warning { background: var(--nexo-warning-bg); border-left-color: var(--ds-warning); color: var(--ds-warning); }
+.alert-error { background: var(--nexo-error-bg); border-left-color: var(--ds-error); color: var(--ds-error); }
+.alert p { color: var(--ds-foreground); }
+
+.track {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ds-border);
+}
+@media (max-width: 900px) { .track { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .track { grid-template-columns: 1fr; } }
+.step-num {
+  display: inline-block;
+  font-family: var(--ds-font-mono);
+  font-weight: var(--ds-weight-700);
+  color: var(--nexo-brand-text);
+  margin-bottom: 0.35rem;
+}
+
+details.faq {
+  border-top: 1px solid var(--ds-border);
+  padding: 0.25rem 0;
+}
+details.faq:last-of-type { border-bottom: 1px solid var(--ds-border); }
+details.faq summary {
+  min-height: var(--nexo-target-faq);
+  display: flex;
+  align-items: center;
+  font-weight: var(--ds-weight-600);
+  cursor: pointer;
+}
+details.faq p { padding: 0 0 1rem; }
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 360px;
+  overflow: auto;
+  background: var(--nexo-surface-subtle);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-12);
+  padding: 1rem;
+  font: 0.85rem/1.6 var(--ds-font-mono);
+}
+
+footer {
+  border-top: 1px solid var(--ds-border);
+  padding: 2rem clamp(1rem, 3vw, 2rem);
+  text-align: center;
+  color: var(--ds-muted);
+  font-size: var(--ds-text-14);
+}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo principal</a>
+  <div class="banner-demo" role="note">
+    Prévia visual local do Design System Nexo Studio (Etapa 06) — Catálogo estático para avaliação visual; não representa a implementação funcional da aplicação.
+  </div>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Nexo Studio · Design System</span>
+      </div>
+      <nav aria-label="Seções da prévia">
+        <a href="#cores">Cores</a>
+        <a href="#tipografia">Tipografia</a>
+        <a href="#espacos">Espaços</a>
+        <a href="#controles">Botões e campos</a>
+        <a href="#mensagens">Mensagens NEXO_</a>
+        <a href="#componentes">Componentes</a>
+        <a href="#tokens">CSS</a>
+      </nav>
+      <button type="button" id="theme-toggle" class="btn" aria-pressed="false">Tema escuro</button>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section>
+      <p class="eyebrow">Nexo Studio · Prévia de Tokens e Superfícies</p>
+      <h1>Sites e sistemas web para apresentar seu negócio e organizar sua operação.</h1>
+      <p>Use o botão <strong>Tema escuro</strong> no cabeçalho e navegue com <code>Tab</code> para inspecionar contraste, superfícies, tipografia, bordas funcionais, foco visível e estados de interface nos temas claro e escuro.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="#cores">Inspecionar paleta azul-violeta</a>
+        <a class="btn" href="#controles">Ver campos e estados</a>
+      </div>
+    </section>
+
+    <section id="cores">
+      <p class="eyebrow">Cores e papéis</p>
+      <h2>Paleta nos temas claro e escuro</h2>
+      <p>Os valores abaixo são lidos diretamente dos tokens computados de <code>nexo-tokens.css</code>. O azul-violeta é exclusivo de marca, ação principal, seleção e foco; cores semânticas ficam reservadas a feedback com texto explícito.</p>
+      <div class="grid-4" id="swatches-brand"></div>
+      <h3 style="margin-top:2rem">Superfícies, neutros e semânticos</h3>
+      <div class="grid-4" id="swatches-system"></div>
+    </section>
+
+    <section id="tipografia">
+      <p class="eyebrow">Tipografia</p>
+      <h2>Escala tipográfica e hierarquia</h2>
+      <p>Escala construída em <code>rem</code> com <code>Geist</code> (sans) e <code>Geist Mono</code> (numeração sequencial da metodologia e rótulos técnicos).</p>
+      <div class="panel" style="margin-top:1.5rem">
+        <div class="type-row"><span style="font-size:var(--nexo-text-display);font-weight:700;line-height:1.12;letter-spacing:-0.03em">Display H1</span><span class="mono">clamp(2rem, 4.2vw, 3.25rem) · 700</span></div>
+        <div class="type-row"><span style="font-size:var(--nexo-text-section);font-weight:600;line-height:1.2;letter-spacing:-0.02em">Título de seção H2</span><span class="mono">clamp(1.5rem, 2.8vw, 2.25rem) · 600</span></div>
+        <div class="type-row"><span style="font-size:var(--ds-text-20);font-weight:600">Subtítulo de bloco H3</span><span class="mono">1.25rem (20px) · 600</span></div>
+        <div class="type-row"><span style="font-size:var(--ds-text-18)">Texto de apoio do Hero</span><span class="mono">1.125rem (18px) · 400</span></div>
+        <div class="type-row"><span style="font-size:var(--ds-text-16)">Corpo padrão para leitura confortável (máx. 62ch).</span><span class="mono">1rem (16px) · 400 · 1.6</span></div>
+        <div class="type-row"><span style="font-size:var(--ds-text-14);color:var(--ds-muted)">Texto auxiliar de formulário e selos</span><span class="mono">0.875rem (14px) · 500</span></div>
+        <div class="type-row"><span class="mono" style="color:var(--nexo-brand-text);font-weight:700">01 · 02 · 03 · 04 (Geist Mono — sequência real)</span><span class="mono">0.875rem · mono · 700</span></div>
+      </div>
+    </section>
+
+    <section id="espacos">
+      <p class="eyebrow">Espaçamento, raios e breakpoints</p>
+      <h2>Ritmo espacial e pontos de quebra</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Escala espacial (múltiplos de 4px)</h3>
+          <div id="space-list" style="margin-top:1rem"></div>
+        </div>
+        <div class="panel">
+          <h3>Breakpoints planejados</h3>
+          <p>Inclui a verificação explícita nas larguras intermediárias <code>1024px</code> e <code>1279px</code> aprovadas na Etapa 13.</p>
+          <ul style="margin-top:1rem;padding-left:1.25rem;color:var(--ds-foreground)">
+            <li><strong>320px – 767px:</strong> coluna única mobile-first, menu recolhível.</li>
+            <li><strong>768px – 1023px:</strong> tablet, matriz 2×2 de soluções.</li>
+            <li><strong>1024px – 1279px:</strong> intermediário sem <code>sticky</code> restritivo no resumo.</li>
+            <li><strong>>= 1280px:</strong> bancada dupla 7/5 completa (máx. 1200px).</li>
+          </ul>
+          <h3 style="margin-top:1.5rem">Raios e bordas</h3>
+          <div class="row">
+            <span class="badge" style="border-radius:var(--ds-radius-4)">4px</span>
+            <span class="badge" style="border-radius:var(--ds-radius-8)">8px controle</span>
+            <span class="badge" style="border-radius:var(--ds-radius-12)">12px alerta</span>
+            <span class="badge" style="border-radius:var(--ds-radius-16)">16px painel</span>
+            <span class="badge">pill · Projeto fictício</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="controles">
+      <p class="eyebrow">Interação e estados</p>
+      <h2>Botões, campos e validação padrão GOV.UK</h2>
+      <p>Amostra puramente visual (sem envio nem gravação). Teste o foco por teclado (<code>Tab</code>) para conferir o contorno <code>3px</code> separado do preenchimento.</p>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Estados de botões</h3>
+          <div class="row">
+            <button type="button" class="btn btn-primary">Gerar resumo</button>
+            <button type="button" class="btn">Limpar formulário</button>
+            <button type="button" class="btn" aria-pressed="true">Selecionado</button>
+            <button type="button" class="btn" aria-disabled="true" aria-busy="true">Copiando resumo…</button>
+            <button type="button" class="btn" aria-disabled="true">Copiar resumo (bloqueado)</button>
+          </div>
+          <div class="alert alert-error" role="region" aria-label="Exemplo de sumário de erros">
+            <strong>Revise os campos antes de continuar</strong>
+            <p>Encontramos pendências no preenchimento. Use os links abaixo para corrigir cada campo; seus textos foram mantidos.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Anatomia de campos (amostra visual)</h3>
+          <div class="field">
+            <label for="demo-select">Tipo de serviço</label>
+            <div class="hint">Escolha a solução mais próxima do seu objetivo ou selecione Ainda não sei / Preciso definir.</div>
+            <select id="demo-select">
+              <option>Sites institucionais</option>
+              <option>Landing pages</option>
+              <option>Sistemas web</option>
+              <option>UI/UX Design</option>
+              <option>Ainda não sei / Preciso definir</option>
+            </select>
+          </div>
+          <div class="field has-error">
+            <label for="demo-input">Objetivo do projeto (exemplo em erro E07)</label>
+            <div class="hint">Resuma em uma frase (5 a 140 caracteres). Não informe dados pessoais ou sensíveis.</div>
+            <input id="demo-input" type="text" value="Site" aria-invalid="true" aria-describedby="demo-err">
+            <div id="demo-err" class="error-msg">Escreva o objetivo do projeto usando entre 5 e 140 caracteres.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mensagens">
+      <p class="eyebrow">Catálogo NEXO_</p>
+      <h2>Estados de feedback e mensagens reais</h2>
+      <p>Selecione uma chave do catálogo aprovado <code>01-pedido-orcamento-mensagens.pt-BR.json</code> para visualizar o padrão visual de alerta com filete lateral de <code>4px</code>.</p>
+      <div class="panel" style="margin-top:1.5rem">
+        <div class="field" style="margin-top:0">
+          <label for="msg-select">Chave do catálogo NEXO_</label>
+          <select id="msg-select"></select>
+        </div>
+        <div id="msg-preview" class="alert alert-info" role="status" aria-live="polite">
+          <strong></strong>
+          <p></p>
+          <div class="row" id="msg-action-wrap" style="margin-top:0.75rem"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="componentes">
+      <p class="eyebrow">Amostras de composição</p>
+      <h2>Superfícies diferenciadas da Nexo Studio</h2>
+      <p>Demonstração visual do ritmo entre matriz de serviços (sem numeração artificial), trilha numerada da metodologia (<code>01</code>–<code>04</code>), selo fictício e FAQ.</p>
+
+      <div class="matrix">
+        <div class="matrix-cell selected">
+          <span class="badge">Selecionado</span>
+          <h3 style="margin-top:0.65rem">Sites institucionais</h3>
+          <p>Apresente sua marca, seus serviços e a forma como você trabalha com uma estrutura clara, rápida e fácil de navegar.</p>
+          <div class="row"><button type="button" class="btn btn-primary">Selecionar solução</button></div>
+        </div>
+        <div class="matrix-cell">
+          <h3>Sistemas web</h3>
+          <p>Organize rotinas, cadastros, consultas e fluxos de trabalho em interfaces web previsíveis e fáceis de operar no dia a dia.</p>
+          <div class="row"><button type="button" class="btn">Selecionar solução</button></div>
+        </div>
+      </div>
+
+      <div class="track" aria-label="Amostra da trilha de metodologia">
+        <div><span class="step-num">01</span><h3>Entendimento</h3><p>Objetivo, público e recorte da entrega.</p></div>
+        <div><span class="step-num">02</span><h3>Fluxos e visual</h3><p>Hierarquia, estados e previsibilidade.</p></div>
+        <div><span class="step-num">03</span><h3>Desenvolvimento</h3><p>Código semântico, responsivo e acessível.</p></div>
+        <div><span class="step-num">04</span><h3>Revisão e entrega</h3><p>Conferência prática antes de concluir.</p></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel panel-subtle">
+          <span class="badge">Projeto fictício</span>
+          <h3 style="margin-top:0.75rem">Clínica Aurora Saúde</h3>
+          <p>Amostra visual de superfície de portfólio demonstrativo com identificação textual permanente de natureza fictícia.</p>
+        </div>
+        <div class="panel">
+          <h3>Amostra de FAQ</h3>
+          <details class="faq">
+            <summary>O formulário envia meu pedido de orçamento automaticamente?</summary>
+            <p>Não. Esta página funciona como um montador local de pedido de orçamento: você preenche os campos, revisa e copia o resumo.</p>
+          </details>
+          <details class="faq">
+            <summary>Os projetos exibidos no portfólio são de clientes reais?</summary>
+            <p>Não. Todos os exemplos são fictícios, criados apenas para ilustrar nossa abordagem em interface e acessibilidade.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="tokens">
+      <p class="eyebrow">Fonte executável</p>
+      <h2>Tokens CSS da Nexo Studio (<code>nexo-tokens.css</code>)</h2>
+      <p>Preserva <code>padrao-frontend/design/tokens.css</code> intacto (<code>DEC-01</code>).</p>
+      <details style="margin-top:1rem">
+        <summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Expandir folha nexo-tokens.css completa</summary>
+        <pre id="css-source" tabindex="0" aria-label="Código CSS dos tokens da Nexo Studio"></pre>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    Prévia visual local do Design System Nexo Studio (Etapa 06) · Não representa a implementação funcional da aplicação · Nenhum dado é enviado ou persistido.
+  </footer>
+
+  <script>
+    const by = id => document.getElementById(id);
+    const brandTokens = [
+      ['Ação primária', '--ds-primary'],
+      ['Primária hover', '--ds-primary-hover'],
+      ['Primária ativa', '--nexo-primary-active'],
+      ['Texto sobre primária', '--ds-primary-foreground'],
+      ['Destaque de marca', '--nexo-brand-text'],
+      ['Tinta de marca', '--nexo-surface-brand-tint'],
+      ['Borda selecionada', '--nexo-selected-border'],
+      ['Anel de foco', '--ds-focus-ring']
+    ];
+    const systemTokens = [
+      ['Fundo de página', '--ds-background'],
+      ['Superfície principal', '--ds-surface'],
+      ['Superfície sutil', '--nexo-surface-subtle'],
+      ['Texto principal', '--ds-foreground'],
+      ['Texto secundário', '--ds-muted'],
+      ['Divisória 1px', '--ds-border'],
+      ['Contorno de controle', '--ds-control-border'],
+      ['Sucesso', '--ds-success'],
+      ['Erro', '--ds-error'],
+      ['Atenção', '--ds-warning'],
+      ['Informação', '--ds-info'],
+      ['Indisponível (fundo)', '--nexo-disabled-bg']
+    ];
+
+    function renderGroup(containerId, items) {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const wrap = by(containerId);
+      wrap.replaceChildren();
+      for (const [label, token] of items) {
+        const val = rootStyle.getPropertyValue(token).trim();
+        const card = document.createElement('div');
+        card.className = 'swatch';
+        const chip = document.createElement('div');
+        chip.className = 'swatch-chip';
+        chip.style.background = 'var(' + token + ')';
+        const title = document.createElement('strong');
+        title.textContent = label;
+        const c1 = document.createElement('code');
+        c1.textContent = token;
+        const c2 = document.createElement('code');
+        c2.textContent = val;
+        card.append(chip, title, c1, c2);
+        wrap.append(card);
+      }
+    }
+
+    function refreshSwatches() {
+      renderGroup('swatches-brand', brandTokens);
+      renderGroup('swatches-system', systemTokens);
+    }
+
+    const themeBtn = by('theme-toggle');
+    themeBtn.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme !== 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      themeBtn.setAttribute('aria-pressed', String(dark));
+      refreshSwatches();
+    });
+    refreshSwatches();
+
+    const spaces = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
+    const spaceList = by('space-list');
+    for (const px of spaces) {
+      const row = document.createElement('div');
+      row.className = 'space-row';
+      const c1 = document.createElement('span');
+      c1.className = 'mono';
+      c1.textContent = px + 'px';
+      const bar = document.createElement('div');
+      bar.className = 'space-bar';
+      bar.style.width = Math.min(px, 128) + 'px';
+      const c2 = document.createElement('span');
+      c2.className = 'mono';
+      c2.textContent = (px / 16) + 'rem';
+      row.append(c1, bar, c2);
+      spaceList.append(row);
+    }
+
+    const sampleMessages = {
+  "NEXO_PRIVACIDADE_LOCAL": {
+    "title": "Preenchimento local sem envio",
+    "message": "Os dados ficam só nesta página e somem ao recarregar. Não informe dados pessoais ou sensíveis nos campos livres.",
+    "action_label": "",
+    "severity": "info"
+  },
+  "NEXO_RESUMO_PRONTO": {
+    "title": "Resumo do pedido pronto",
+    "message": "Confira os dados abaixo. Este resumo não foi enviado; copie o texto para usar no canal de sua escolha.",
+    "action_label": "Copiar resumo",
+    "severity": "info"
+  },
+  "NEXO_RESUMO_DESATUALIZADO": {
+    "title": "Resumo desatualizado",
+    "message": "Você alterou o formulário. Atualize o resumo para liberar a cópia com os dados mais recentes.",
+    "action_label": "Atualizar resumo",
+    "severity": "warning"
+  },
+  "NEXO_COPIA_SUCESSO": {
+    "title": "Resumo copiado",
+    "message": "Resumo copiado. O texto pode permanecer na área de transferência ou no histórico do dispositivo.",
+    "action_label": "Copiar resumo",
+    "severity": "success"
+  },
+  "NEXO_COPIA_FALHA": {
+    "title": "Falha na cópia automática",
+    "message": "Não foi possível concluir a cópia automática. Use o campo abaixo para selecionar e copiar o texto manualmente.",
+    "action_label": "Tentar novamente",
+    "severity": "error"
+  },
+  "NEXO_COPIA_MANUAL": {
+    "title": "Copie o resumo manualmente",
+    "message": "Selecione o texto abaixo e use Ctrl+C ou Cmd+C no computador, ou toque e segure no celular para escolher Copiar.",
+    "action_label": "Selecionar texto",
+    "severity": "info"
+  },
+  "NEXO_COPIA_BLOQUEADA_PENDENTE": {
+    "title": "Aguarde a cópia anterior",
+    "message": "Uma operação anterior na área de transferência ainda está em andamento. Aguarde a liberação para copiar este resumo.",
+    "action_label": "",
+    "severity": "warning"
+  },
+  "NEXO_FORMULARIO_LIMPO": {
+    "title": "Formulário limpo",
+    "message": "Os campos, erros e resumo foram apagados. Você pode iniciar um novo pedido de orçamento quando quiser.",
+    "action_label": "",
+    "severity": "info"
+  }
+};
+    const msgSelect = by('msg-select');
+    for (const key of Object.keys(sampleMessages)) {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = key;
+      msgSelect.append(opt);
+    }
+    function updateMsg() {
+      const item = sampleMessages[msgSelect.value];
+      const box = by('msg-preview');
+      box.className = 'alert alert-' + item.severity;
+      box.querySelector('strong').textContent = item.title;
+      box.querySelector('p').textContent = item.message;
+      const actWrap = by('msg-action-wrap');
+      actWrap.replaceChildren();
+      if (item.action_label) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn';
+        b.textContent = item.action_label;
+        actWrap.append(b);
+      }
+    }
+    msgSelect.addEventListener('change', updateMsg);
+    updateMsg();
+
+    by('css-source').textContent = document.querySelector('style').textContent.split('* { box-sizing')[0].trim();
+  </script>
+</body>
+</html>

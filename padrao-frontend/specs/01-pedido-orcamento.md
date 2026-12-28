@@ -48,6 +48,8 @@ Para evitar duplicação documental nesta primeira entrega (site institucional d
 
 *Direção visual e wireframes (Etapa 13 — aprovada em 2026-12-28):* o conceito visual, ritmo editorial entre seções (numeração apenas em sequências reais), composição autoral do Hero, `sticky` condicional seguro, verificação nas larguras intermediárias `1024px` e `1279px`, wireframes anotados e critérios visuais testáveis (`CV01`–`CV05`, ainda não executados) estão em [01-pedido-orcamento-direcao-visual.md](01-pedido-orcamento-direcao-visual.md).
 
+*Design System e Tokens (Etapa 06 — aprovada em 2026-12-28):* a especificação de tokens primitivos, semânticos e de componentes (fonte única de verdade dos tokens Nexo Studio, `forced-colors` completo com estado ativo e fundos semânticos, validação matemática de 78 pares de contraste e integração proposta com Tailwind CSS 4 e Next.js 16) está em [01-pedido-orcamento-design-system.md](01-pedido-orcamento-design-system.md), com folha de tokens em [nexo-tokens.css](../design/nexo-tokens.css) e prévia visual local em [previa-nexo-studio.html](../design/previa-nexo-studio.html).
+
 ### Classificação das informações (confirmado × hipótese × pendência)
 
 - **Confirmado e aprovado (fontes locais + aprovações `DEC-01`–`DEC-07` em 2026-12-28):**
