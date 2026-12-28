@@ -1,4 +1,7 @@
+# Dependências
 node_modules/
+
+# Builds e caches dos frameworks
 dist/
 build/
 .next/
@@ -10,8 +13,21 @@ build/
 .angular/
 .dart_tool/
 .flutter-plugins-dependencies
+
+# Arquivos gerados pelo Next.js
+/next-env.d.ts
+
+# Variáveis de ambiente
 .env*
 !.env.example
+
+# Logs e caches
 *.log
 *.tsbuildinfo
+
+# Arquivos do sistema operacional
 .DS_Store
+Thumbs.db
+
+# Ferramentas locais (binários não versionados)
+.tools/
