@@ -1,29 +1,30 @@
-# Meu Projeto
+# Nexo Studio
 
-Site · React + Next.js + TypeScript + Tailwind CSS 4
+Site demonstrativo de design e desenvolvimento web, com uma matriz de quatro serviços, metodologia, três projetos fictícios e seis perguntas frequentes. Construído com React, Next.js, TypeScript e Tailwind CSS 4.
 
 ## Iniciar
 
-Use Node 24 LTS atualizado e npm. Em outro terminal execute npm run build para conferir a compilação. A página inicial é uma demonstração local, sem serviço externo.
-
-Execute na pasta que contém este README.
+Use Node 24 LTS e npm. Execute na raiz do projeto.
 
 ~~~powershell
 npm install
 npm run dev
 ~~~
 
-## Primeiro ajuste
+Para conferir o build de produção localmente, execute `npm run build` e em seguida `npm run preview`. A compilação pode precisar baixar Geist e Geist Mono do Google Fonts. O Next.js serve as fontes compiladas junto da aplicação.
 
-Comece em `src/app/page.tsx`. Edite o [briefing do produto](padrao-frontend/briefing-produto.md), escolha a primeira tarefa e preencha a [especificação](padrao-frontend/specs/modelo.md). As escolhas iniciais estão em `phasscode.json`. Esse arquivo serve para gerar outro projeto e não altera a aplicação atual.
+## Estrutura
+
+- `src/app/page.tsx` compõe as seções da página inicial. Os componentes institucionais ficam em `src/features/orcamento/components/`.
+- `src/content/` concentra o catálogo institucional tipado e o adaptador do JSON de mensagens da jornada F01.
+- `src/styles/nexo-tokens.css` concentra os tokens da Nexo Studio. `src/styles/institucional.css` define a composição das seções.
+- `phasscode.json` registra as opções do gerador de projetos. A [F01](padrao-frontend/specs/01-pedido-orcamento.md) e a [arquitetura](padrao-frontend/specs/01-pedido-orcamento-arquitetura.md) registram os incrementos.
 
 ## Revisar
 
 - Leia o [padrão](padrao-frontend/README.md) e use o [roteiro de QA](padrao-frontend/qa/revisao.md).
-- Com Node, execute `node padrao-frontend/qa/verificar.mjs`. Este teste cobre a base documental. Valide também as cores e o comportamento finais da aplicação.
-- Ao fechar a jornada, sincronize spec e auditoria conforme o roteiro de QA. Use o [modelo de auditoria](padrao-frontend/qa/modelo-auditoria.md) e, com Node, `node padrao-frontend/qa/verificar-jornada.mjs <spec.md> <auditoria.md>` (substitua pelos caminhos reais). MCPs e Contextify são [opcionais](padrao-frontend/contexto/ferramentas.md).
-- Confira a tela em largura estreita, texto ampliado, teclado e leitor de tela. Teste a abertura e o fechamento dos detalhes ou a ação equivalente no app.
-- Verifique as versões instaladas, salve o lockfile após a primeira instalação e revise atualizações antes de publicar.
+- Execute `npm run build`, `npm run typecheck`, `npm run lint` e `npm run qa:base`.
+- Consulte a [auditoria do Incremento 2](padrao-frontend/qa/f01-incremento-2.md) para reproduzir os testes do site e conferir as evidências e pendências da F01.
 
 ## Skill de front-end
 
@@ -31,4 +32,4 @@ O projeto inclui a skill [padrao-frontend 2.3](.agents/skills/padrao-frontend/SK
 
 ## Contexto técnico
 
-Contextify 0.3.5 está incluído em .agents/skills/contextify/ (adaptação pt-BR). Recomenda-se em projetos multiagente ou quando mudarem scripts, dependências, módulos ou infraestrutura. Nenhuma inicialização é automática. Execute node padrao-frontend/qa/verificar-contexto.mjs quando pertinente. O comando só verifica contexto; não altera o AGENTS, não instala hooks e não substitui o QA de jornada. Flags --forcar e --estrito são disponíveis conforme o guia.
+No Windows, use `npm run qa:contexto:repoctx` após instalar as dependências. O verificador somente leitura usa o RepoCtx `0.10.0` local, com validação SHA-256. O Contextify `0.3.5` continua disponível como opção. A incompatibilidade conhecida com caminhos no Windows nativo afeta sua inicialização. Consulte as [ferramentas de contexto](padrao-frontend/contexto/ferramentas.md) e as condições de aprovação em `AGENTS.md`.

@@ -262,35 +262,45 @@ Para evitar duplicação documental nesta primeira entrega (site institucional d
 
 ## Resultados de aceite
 
-> **Distinção obrigatória:** a especificação da **Jornada F01** e os critérios `T01`–`T15` estão **aprovados como definição** em `2026-12-28`, porém **nenhum teste foi executado** até o momento. Todos os resultados permanecem `não executado` até a implementação e auditoria real com evidências.
+A definição da jornada F01 e os critérios `T01`–`T15` foram aprovados em 2026-12-28. A linha de base anterior a esta implementação registrava todos os testes como pendentes. A tabela acompanha a cobertura do Incremento 2 na revisão `4e6a80e`, com os critérios visuais da direção aprovada e os resultados correspondentes na auditoria.
 
 | ID | Resultado | Revisão | Evidência | Pendência |
 | --- | --- | --- | --- | --- |
-| T01 | não executado | — | — | Implementar e executar critério T01 (carregamento inicial e estrutura) |
-| T02 | não executado | — | — | Implementar e executar critério T02 (menu responsivo, teclado e foco) |
-| T03 | não executado | — | — | Implementar e executar critério T03 (tema claro/escuro, localStorage técnico e contraste) |
-| T04 | não executado | — | — | Implementar e executar critério T04 (portfólio fictício e FAQ acessível) |
-| T05 | não executado | — | — | Implementar e executar critério T05 (seleção de serviço preservando demais campos) |
-| T06 | não executado | — | — | Implementar e executar critério T06 (validação acessível e recuperação) |
-| T07 | não executado | — | — | Implementar e executar critério T07 (geração local do resumo e aviso contra dados sensíveis) |
-| T08 | não executado | — | — | Implementar e executar critério T08 (bloqueio de cópia de resumo desatualizado) |
-| T09 | não executado | — | — | Implementar e executar critério T09 (cópia bem-sucedida e transparência da área de transferência) |
-| T10 | não executado | — | — | Implementar e executar critério T10 (falha da Clipboard API e fallback manual) |
-| T11 | não executado | — | — | Implementar e executar critério T11 (ausência de persistência do formulário ao recarregar) |
-| T12 | não executado | — | — | Implementar e executar critério T12 (320 CSS px, zoom 200%/400% e prefers-reduced-motion) |
-| T13 | não executado | — | — | Implementar e executar critério T13 (build de produção, SEO, console e Lighthouse) |
-| T14 | não executado | — | — | Implementar e executar critério T14 (ação limpar formulário, foco e anúncio) |
-| T15 | não executado | — | — | Implementar e executar critério T15 (alteração/limpeza durante cópia assíncrona em andamento) |
-| A01 | não executado | — | — | Executar verificação QA A01 (teclado e gerenciamento de foco em T01–T10, T14) |
-| A02 | não executado | — | — | Executar verificação QA A02 com leitor de tela real NVDA (fala e foco em T01–T10, T14–T15) |
-| A03 | não executado | — | — | Executar verificação QA A03 (contraste claro/escuro e alto contraste com destaque azul-violeta) |
-| A04 | não executado | — | — | Executar verificação QA A04 (refluxo 320 CSS px, texto 200% e zoom 400%) |
-| A05 | não executado | — | — | Executar verificação QA A05 (alvos táteis e prefers-reduced-motion) |
-| A06 | não executado | — | — | Executar verificação QA A06 (erros associados, correção, limpeza e revisão do resumo) |
-| C01 | não executado | — | — | Executar verificação QA C01 (honestidade de copy, identificação fictícia, CTAs e aviso de privacidade) |
-| D01 | não executado | — | — | Executar verificação QA D01 (mediana de 3 execuções Lighthouse mobile no build de produção) |
-| E01 | não executado | — | — | Executar verificação QA E01 (instalar dependências, registrar versões reais e rodar build, typecheck, lint e qa:base) |
-| F01 | não executado | — | — | Executar verificação QA F01 (todos os estados E01–E16, cliques repetidos, limpeza e corrida assíncrona na cópia) |
-| S01 | não executado | — | — | Executar verificação QA S01 (armazenamento local, cookies, rede, escape de texto e dados mínimos) |
+| T01 | parcial | `4e6a80e` | [T01](../qa/f01-incremento-2.md#t01) | Revalidar o HTML inicial e o acesso ao orçamento após integrar o formulário. |
+| T02 | passou | `4e6a80e` | [T02](../qa/f01-incremento-2.md#t02) | — |
+| T03 | passou | `4e6a80e` | [T03](../qa/f01-incremento-2.md#t03) | — |
+| T04 | parcial | `4e6a80e` | [T04](../qa/f01-incremento-2.md#t04) | Confirmar fala do estado do FAQ e dos selos em leitor de tela real. |
+| T05 | não executado | — | [T05](../qa/f01-incremento-2.md#t05) | Implementar e executar critério T05 (seleção de serviço preservando demais campos) |
+| T06 | não executado | — | [T06](../qa/f01-incremento-2.md#t06) | Implementar e executar critério T06 (validação acessível e recuperação) |
+| T07 | não executado | — | [T07](../qa/f01-incremento-2.md#t07) | Implementar e executar critério T07 (geração local do resumo e aviso contra dados sensíveis) |
+| T08 | não executado | — | [T08](../qa/f01-incremento-2.md#t08) | Implementar e executar critério T08 (bloqueio de cópia de resumo desatualizado) |
+| T09 | não executado | — | [T09](../qa/f01-incremento-2.md#t09) | Implementar e executar critério T09 (cópia bem-sucedida e transparência da área de transferência) |
+| T10 | não executado | — | [T10](../qa/f01-incremento-2.md#t10) | Implementar e executar critério T10 (falha da Clipboard API e fallback manual) |
+| T11 | não executado | — | [T11](../qa/f01-incremento-2.md#t11) | Implementar e executar critério T11 (ausência de persistência do formulário ao recarregar) |
+| T12 | parcial | `4e6a80e` | [T12](../qa/f01-incremento-2.md#t12) | Testar zoom nativo a 200% e 400% e repetir o cenário até a cópia do resumo. |
+| T13 | parcial | `4e6a80e` | [T13](../qa/f01-incremento-2.md#t13) | Obter pontuação de Performance e TBT no Lighthouse com a jornada completa. |
+| T14 | não executado | — | [T14](../qa/f01-incremento-2.md#t14) | Implementar e executar critério T14 (ação limpar formulário, foco e anúncio) |
+| T15 | não executado | — | [T15](../qa/f01-incremento-2.md#t15) | Implementar e executar critério T15 (alteração/limpeza durante cópia assíncrona em andamento) |
+| A01 | parcial | `4e6a80e` | [A01](../qa/f01-incremento-2.md#a01) | Testar ordem e foco nas ações de seleção, validação, resumo, cópia e limpeza. |
+| A02 | parcial | `4e6a80e` | [A02](../qa/f01-incremento-2.md#a02) | Executar a auditoria com fala e foco reais no NVDA. |
+| A03 | parcial | `4e6a80e` | [A03](../qa/f01-incremento-2.md#a03) | Validar alto contraste do Windows real, contraste textual dentro das mídias e componentes do orçamento. |
+| A04 | parcial | `4e6a80e` | [A04](../qa/f01-incremento-2.md#a04) | Confirmar zoom nativo e refluxo do formulário e do painel de resumo. |
+| A05 | parcial | `4e6a80e` | [A05](../qa/f01-incremento-2.md#a05) | Estender os testes de alvos e movimento às ações do orçamento. |
+| A06 | não executado | — | [A06](../qa/f01-incremento-2.md#a06) | Executar verificação QA A06 (erros associados, correção, limpeza e revisão do resumo) |
+| C01 | parcial | `4e6a80e` | [C01](../qa/f01-incremento-2.md#c01) | Revalidar textos, ações e avisos de privacidade quando o orçamento estiver disponível. |
+| D01 | parcial | `4e6a80e` | [D01](../qa/f01-incremento-2.md#d01) | Medir Performance e TBT pelo Lighthouse e repetir as três execuções na jornada completa. |
+| E01 | passou | `4e6a80e` | [E01](../qa/f01-incremento-2.md#e01) | — |
+| F01 | parcial | `4e6a80e` | [F01](../qa/f01-incremento-2.md#f01) | Executar estados de F01.D e regressão integrada de E01 a E16. |
+| S01 | parcial | `4e6a80e` | [S01](../qa/f01-incremento-2.md#s01) | Verificar descarte e escape de dados do orçamento, área de transferência e ausência de envio. |
 
-No fechamento da jornada após implementação e testes, usar [o roteiro de QA](../qa/revisao.md#fechamento-da-jornada-spec--auditoria), criar a auditoria a partir do [modelo de auditoria](../qa/modelo-auditoria.md) e verificar a coerência documental com `node padrao-frontend/qa/verificar-jornada.mjs`.
+## Resultados visuais complementares
+
+| ID | Resultado | Revisão | Evidência | Pendência |
+| --- | --- | --- | --- | --- |
+| CV01 | passou | `4e6a80e` | [CV01](../qa/f01-incremento-2.md#cv01) | — |
+| CV02 | parcial | `4e6a80e` | [CV02](../qa/f01-incremento-2.md#cv02) | Verificar foco de campos, sumário e painel sticky do resumo no Incremento 3. |
+| CV03 | parcial | `4e6a80e` | [CV03](../qa/f01-incremento-2.md#cv03) | Rever alto contraste no Windows real e contraste dos componentes de orçamento. |
+| CV04 | parcial | `4e6a80e` | [CV04](../qa/f01-incremento-2.md#cv04) | Validar estados de erro, resumo desatualizado e fallback manual no Incremento 3. |
+| CV05 | parcial | `4e6a80e` | [CV05](../qa/f01-incremento-2.md#cv05) | Revalidar zoom nativo e refluxo após a implementação do orçamento. |
+
+No fechamento da jornada após os demais incrementos, seguir o [roteiro de QA](../qa/revisao.md#fechamento-da-jornada-spec--auditoria) e manter a coerência documental com `node padrao-frontend/qa/verificar-jornada.mjs`.
