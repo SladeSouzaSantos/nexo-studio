@@ -262,45 +262,45 @@ Para evitar duplicação documental nesta primeira entrega (site institucional d
 
 ## Resultados de aceite
 
-A definição e os critérios aprovados em 2026-12-28 permanecem como referência da F01. Os resultados abaixo correspondem à [auditoria final da jornada F01](../qa/f01-auditoria-final.md) sobre a revisão `8e9a3ea` (após os refinamentos da Etapa 10). As auditorias anteriores ([Incremento 2](../qa/f01-incremento-2.md) em `4e6a80e` e [Incremento 3](../qa/f01-incremento-3.md) em `ecf064a`) conservam integralmente o histórico das etapas precedentes.
+A definição e os critérios aprovados em 2026-12-28 permanecem como referência da F01. Os resultados abaixo correspondem à [auditoria final da jornada F01](../qa/f01-auditoria-final.md) na revisão `8c64428` (revisão complementar após `8e9a3ea`/`c319f04`, com *tree hashes* validados). As auditorias anteriores ([Incremento 2](../qa/f01-incremento-2.md) em `4e6a80e`/`3d782ee` e [Incremento 3](../qa/f01-incremento-3.md) em `ecf064a`/`457d92d`) conservam integralmente o histórico das etapas precedentes.
 
 | ID | Resultado | Revisão | Evidência | Pendência |
 | --- | --- | --- | --- | --- |
-| T01 | passou | `8e9a3ea` | [T01](../qa/f01-auditoria-final.md#t01) | — |
-| T02 | passou | `8e9a3ea` | [T02](../qa/f01-auditoria-final.md#t02) | — |
-| T03 | passou | `8e9a3ea` | [T03](../qa/f01-auditoria-final.md#t03) | — |
-| T04 | passou | `8e9a3ea` | [T04](../qa/f01-auditoria-final.md#t04) | — |
-| T05 | passou | `8e9a3ea` | [T05](../qa/f01-auditoria-final.md#t05) | — |
-| T06 | passou | `8e9a3ea` | [T06](../qa/f01-auditoria-final.md#t06) | — |
-| T07 | passou | `8e9a3ea` | [T07](../qa/f01-auditoria-final.md#t07) | — |
-| T08 | passou | `8e9a3ea` | [T08](../qa/f01-auditoria-final.md#t08) | — |
-| T09 | passou | `8e9a3ea` | [T09](../qa/f01-auditoria-final.md#t09) | — |
-| T10 | passou | `8e9a3ea` | [T10](../qa/f01-auditoria-final.md#t10) | — |
-| T11 | passou | `8e9a3ea` | [T11](../qa/f01-auditoria-final.md#t11) | — |
-| T12 | parcial | `8e9a3ea` | [T12](../qa/f01-auditoria-final.md#t12) | Repetir a jornada com o controle nativo de zoom do navegador a 200% e 400%. |
-| T13 | parcial | `8e9a3ea` | [T13](../qa/f01-auditoria-final.md#t13) | Obter pontuação de Performance e TBT no Lighthouse completo. |
-| T14 | passou | `8e9a3ea` | [T14](../qa/f01-auditoria-final.md#t14) | — |
-| T15 | passou | `8e9a3ea` | [T15](../qa/f01-auditoria-final.md#t15) | — |
-| A01 | passou | `8e9a3ea` | [A01](../qa/f01-auditoria-final.md#a01) | — |
-| A02 | parcial | `8e9a3ea` | [A02](../qa/f01-auditoria-final.md#a02) | Confirmar fala real no NVDA para estados secundários (menu mobile, resumo desatualizado, falha manual e pré-seleção). |
-| A03 | parcial | `8e9a3ea` | [A03](../qa/f01-auditoria-final.md#a03) | Validar no modo Alto Contraste real do Windows e inspecionar contraste visual interno dos mockups. |
-| A04 | parcial | `8e9a3ea` | [A04](../qa/f01-auditoria-final.md#a04) | Confirmar zoom nativo do navegador a 200% e 400%. |
-| A05 | passou | `8e9a3ea` | [A05](../qa/f01-auditoria-final.md#a05) | — |
-| A06 | passou | `8e9a3ea` | [A06](../qa/f01-auditoria-final.md#a06) | — |
-| C01 | passou | `8e9a3ea` | [C01](../qa/f01-auditoria-final.md#c01) | — |
-| D01 | parcial | `8e9a3ea` | [D01](../qa/f01-auditoria-final.md#d01) | Medir Performance e TBT no Lighthouse completo; INP de campo apenas com dados reais. |
-| E01 | passou | `8e9a3ea` | [E01](../qa/f01-auditoria-final.md#e01) | — |
-| F01 | parcial | `8e9a3ea` | [F01](../qa/f01-auditoria-final.md#f01) | Confirmar fala real no NVDA dos estados secundários assíncronos e degradados (E10, E12 e E16). |
-| S01 | passou | `8e9a3ea` | [S01](../qa/f01-auditoria-final.md#s01) | — |
+| T01 | passou | `8c64428` | [T01](../qa/f01-auditoria-final.md#t01) | — |
+| T02 | passou | `8c64428` | [T02](../qa/f01-auditoria-final.md#t02) | — |
+| T03 | passou | `8c64428` | [T03](../qa/f01-auditoria-final.md#t03) | — |
+| T04 | passou | `8c64428` | [T04](../qa/f01-auditoria-final.md#t04) | — |
+| T05 | passou | `8c64428` | [T05](../qa/f01-auditoria-final.md#t05) | — |
+| T06 | passou | `8c64428` | [T06](../qa/f01-auditoria-final.md#t06) | — |
+| T07 | passou | `8c64428` | [T07](../qa/f01-auditoria-final.md#t07) | — |
+| T08 | passou | `8c64428` | [T08](../qa/f01-auditoria-final.md#t08) | — |
+| T09 | passou | `8c64428` | [T09](../qa/f01-auditoria-final.md#t09) | — |
+| T10 | passou | `8c64428` | [T10](../qa/f01-auditoria-final.md#t10) | — |
+| T11 | passou | `8c64428` | [T11](../qa/f01-auditoria-final.md#t11) | — |
+| T12 | passou | `8c64428` | [T12](../qa/f01-auditoria-final.md#t12) | — |
+| T13 | parcial | `8c64428` | [T13](../qa/f01-auditoria-final.md#t13) | Obter pontuação de Performance e TBT no Lighthouse completo (3 execuções móveis). |
+| T14 | passou | `8c64428` | [T14](../qa/f01-auditoria-final.md#t14) | — |
+| T15 | passou | `8c64428` | [T15](../qa/f01-auditoria-final.md#t15) | — |
+| A01 | passou | `8c64428` | [A01](../qa/f01-auditoria-final.md#a01) | — |
+| A02 | passou | `8c64428` | [A02](../qa/f01-auditoria-final.md#a02) | — |
+| A03 | parcial | `8c64428` | [A03](../qa/f01-auditoria-final.md#a03) | Validar no modo Alto Contraste real do sistema operacional Windows. |
+| A04 | passou | `8c64428` | [A04](../qa/f01-auditoria-final.md#a04) | — |
+| A05 | passou | `8c64428` | [A05](../qa/f01-auditoria-final.md#a05) | — |
+| A06 | passou | `8c64428` | [A06](../qa/f01-auditoria-final.md#a06) | — |
+| C01 | passou | `8c64428` | [C01](../qa/f01-auditoria-final.md#c01) | — |
+| D01 | parcial | `8c64428` | [D01](../qa/f01-auditoria-final.md#d01) | Medir Performance e TBT no Lighthouse completo; INP de campo apenas com dados reais. |
+| E01 | passou | `8c64428` | [E01](../qa/f01-auditoria-final.md#e01) | — |
+| F01 | passou | `8c64428` | [F01](../qa/f01-auditoria-final.md#f01) | — |
+| S01 | passou | `8c64428` | [S01](../qa/f01-auditoria-final.md#s01) | — |
 
 ## Resultados visuais complementares
 
 | ID | Resultado | Revisão | Evidência | Pendência |
 | --- | --- | --- | --- | --- |
-| CV01 | passou | `8e9a3ea` | [CV01](../qa/f01-auditoria-final.md#cv01) | — |
-| CV02 | passou | `8e9a3ea` | [CV02](../qa/f01-auditoria-final.md#cv02) | — |
-| CV03 | parcial | `8e9a3ea` | [CV03](../qa/f01-auditoria-final.md#cv03) | Confirmar a apresentação no modo de alto contraste real do Windows. |
-| CV04 | passou | `8e9a3ea` | [CV04](../qa/f01-auditoria-final.md#cv04) | — |
-| CV05 | parcial | `8e9a3ea` | [CV05](../qa/f01-auditoria-final.md#cv05) | Repetir refluxo com zoom nativo do navegador a 200% e 400%. |
+| CV01 | passou | `8c64428` | [CV01](../qa/f01-auditoria-final.md#cv01) | — |
+| CV02 | passou | `8c64428` | [CV02](../qa/f01-auditoria-final.md#cv02) | — |
+| CV03 | parcial | `8c64428` | [CV03](../qa/f01-auditoria-final.md#cv03) | Confirmar a apresentação no modo Alto Contraste real do sistema operacional Windows. |
+| CV04 | passou | `8c64428` | [CV04](../qa/f01-auditoria-final.md#cv04) | — |
+| CV05 | passou | `8c64428` | [CV05](../qa/f01-auditoria-final.md#cv05) | — |
 
-Fechamento documental da Etapa 12 sincronizado conforme o [roteiro de QA](../qa/revisao.md#fechamento-da-jornada-spec--auditoria), mantendo registradas as pendências humanas e de ferramenta acima.
+Fechamento documental da Etapa 12 e revisão complementar sincronizados conforme o [roteiro de QA](../qa/revisao.md#fechamento-da-jornada-spec--auditoria), mantendo registradas as 2 pendências externas remanescentes (Alto Contraste real do Windows e Lighthouse Performance/TBT).
