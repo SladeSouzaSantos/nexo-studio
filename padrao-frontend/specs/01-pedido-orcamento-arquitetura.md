@@ -113,3 +113,9 @@ Conforme verificado na documentação oficial instalada em `node_modules/next/di
 ## 7. Entrega institucional do Incremento 2
 
 A página inicial da revisão `4e6a80e` compõe Hero, matriz de serviços, diferenciais, trilha de metodologia, portfólio fictício e FAQ em Server Components. Os Client Components do shell cuidam do menu e da preferência de tema. O FAQ usa um disclosure nativo com `details` e `summary`. O catálogo está em `src/content/nexo-catalog.ts`, o aviso fictício continua no catálogo JSON e as composições do portfólio em WebP são servidas pelo `next/image`. A validação e as ações do orçamento pertencem ao Incremento 3. Consulte a [auditoria institucional](../qa/f01-incremento-2.md) para resultados e evidências.
+
+## 8. Montador de pedido do Incremento 3
+
+- `quote-validation.ts`, `quote-summary.ts` e `quote-flow.ts` concentram validação dos quatro campos, geração de texto e transições de revisão. `clipboard-lock.ts` recebe o adaptador de escrita, mantém a exclusividade até `finally` e só efetiva o resultado se a revisão ainda for vigente. Os 12 testes usam o runner nativo do Node com Promises controladas.
+- `ServicesAndBudgetFlow` coordena a pré-seleção e a bancada no cliente. A página mantém as seções institucionais como filhos renderizados no servidor. `QuoteWorkbench` apresenta campos e sumário de erros, e `QuoteSummaryPanel` apresenta os estados da cópia e a alternativa manual. Um status dedicado informa os resultados. Os valores do formulário vivem em memória e a preferência de tema segue o contrato `DEC-02`.
+- A bancada usa os tokens existentes e muda a posição do painel conforme viewport e altura real do conteúdo. O cabeçalho também volta ao fluxo quando o conteúdo ampliado excede a folga de rolagem. Resultados, erros corrigidos e limitações da revisão `ecf064a` estão na [auditoria do Incremento 3](../qa/f01-incremento-3.md).

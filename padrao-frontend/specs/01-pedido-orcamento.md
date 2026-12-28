@@ -262,45 +262,45 @@ Para evitar duplicação documental nesta primeira entrega (site institucional d
 
 ## Resultados de aceite
 
-A definição da jornada F01 e os critérios `T01`–`T15` foram aprovados em 2026-12-28. A linha de base anterior a esta implementação registrava todos os testes como pendentes. A tabela acompanha a cobertura do Incremento 2 na revisão `4e6a80e`, com os critérios visuais da direção aprovada e os resultados correspondentes na auditoria.
+A definição e os critérios aprovados em 2026-12-28 permanecem como referência da F01. Os resultados abaixo correspondem ao reteste do Incremento 3 na revisão `ecf064a`. A [auditoria do Incremento 2](../qa/f01-incremento-2.md) conserva o histórico e as evidências da entrega institucional.
 
 | ID | Resultado | Revisão | Evidência | Pendência |
 | --- | --- | --- | --- | --- |
-| T01 | parcial | `4e6a80e` | [T01](../qa/f01-incremento-2.md#t01) | Revalidar o HTML inicial e o acesso ao orçamento após integrar o formulário. |
-| T02 | passou | `4e6a80e` | [T02](../qa/f01-incremento-2.md#t02) | — |
-| T03 | passou | `4e6a80e` | [T03](../qa/f01-incremento-2.md#t03) | — |
-| T04 | parcial | `4e6a80e` | [T04](../qa/f01-incremento-2.md#t04) | Confirmar fala do estado do FAQ e dos selos em leitor de tela real. |
-| T05 | não executado | — | [T05](../qa/f01-incremento-2.md#t05) | Implementar e executar critério T05 (seleção de serviço preservando demais campos) |
-| T06 | não executado | — | [T06](../qa/f01-incremento-2.md#t06) | Implementar e executar critério T06 (validação acessível e recuperação) |
-| T07 | não executado | — | [T07](../qa/f01-incremento-2.md#t07) | Implementar e executar critério T07 (geração local do resumo e aviso contra dados sensíveis) |
-| T08 | não executado | — | [T08](../qa/f01-incremento-2.md#t08) | Implementar e executar critério T08 (bloqueio de cópia de resumo desatualizado) |
-| T09 | não executado | — | [T09](../qa/f01-incremento-2.md#t09) | Implementar e executar critério T09 (cópia bem-sucedida e transparência da área de transferência) |
-| T10 | não executado | — | [T10](../qa/f01-incremento-2.md#t10) | Implementar e executar critério T10 (falha da Clipboard API e fallback manual) |
-| T11 | não executado | — | [T11](../qa/f01-incremento-2.md#t11) | Implementar e executar critério T11 (ausência de persistência do formulário ao recarregar) |
-| T12 | parcial | `4e6a80e` | [T12](../qa/f01-incremento-2.md#t12) | Testar zoom nativo a 200% e 400% e repetir o cenário até a cópia do resumo. |
-| T13 | parcial | `4e6a80e` | [T13](../qa/f01-incremento-2.md#t13) | Obter pontuação de Performance e TBT no Lighthouse com a jornada completa. |
-| T14 | não executado | — | [T14](../qa/f01-incremento-2.md#t14) | Implementar e executar critério T14 (ação limpar formulário, foco e anúncio) |
-| T15 | não executado | — | [T15](../qa/f01-incremento-2.md#t15) | Implementar e executar critério T15 (alteração/limpeza durante cópia assíncrona em andamento) |
-| A01 | parcial | `4e6a80e` | [A01](../qa/f01-incremento-2.md#a01) | Testar ordem e foco nas ações de seleção, validação, resumo, cópia e limpeza. |
-| A02 | parcial | `4e6a80e` | [A02](../qa/f01-incremento-2.md#a02) | Executar a auditoria com fala e foco reais no NVDA. |
-| A03 | parcial | `4e6a80e` | [A03](../qa/f01-incremento-2.md#a03) | Validar alto contraste do Windows real, contraste textual dentro das mídias e componentes do orçamento. |
-| A04 | parcial | `4e6a80e` | [A04](../qa/f01-incremento-2.md#a04) | Confirmar zoom nativo e refluxo do formulário e do painel de resumo. |
-| A05 | parcial | `4e6a80e` | [A05](../qa/f01-incremento-2.md#a05) | Estender os testes de alvos e movimento às ações do orçamento. |
-| A06 | não executado | — | [A06](../qa/f01-incremento-2.md#a06) | Executar verificação QA A06 (erros associados, correção, limpeza e revisão do resumo) |
-| C01 | parcial | `4e6a80e` | [C01](../qa/f01-incremento-2.md#c01) | Revalidar textos, ações e avisos de privacidade quando o orçamento estiver disponível. |
-| D01 | parcial | `4e6a80e` | [D01](../qa/f01-incremento-2.md#d01) | Medir Performance e TBT pelo Lighthouse e repetir as três execuções na jornada completa. |
-| E01 | passou | `4e6a80e` | [E01](../qa/f01-incremento-2.md#e01) | — |
-| F01 | parcial | `4e6a80e` | [F01](../qa/f01-incremento-2.md#f01) | Executar estados de F01.D e regressão integrada de E01 a E16. |
-| S01 | parcial | `4e6a80e` | [S01](../qa/f01-incremento-2.md#s01) | Verificar descarte e escape de dados do orçamento, área de transferência e ausência de envio. |
+| T01 | passou | `ecf064a` | [T01](../qa/f01-incremento-3.md#t01) | — |
+| T02 | passou | `ecf064a` | [T02](../qa/f01-incremento-3.md#t02) | — |
+| T03 | passou | `ecf064a` | [T03](../qa/f01-incremento-3.md#t03) | — |
+| T04 | parcial | `ecf064a` | [T04](../qa/f01-incremento-3.md#t04) | Confirmar o anúncio do estado do FAQ e a leitura dos selos em leitor de tela real. |
+| T05 | passou | `ecf064a` | [T05](../qa/f01-incremento-3.md#t05) | — |
+| T06 | passou | `ecf064a` | [T06](../qa/f01-incremento-3.md#t06) | — |
+| T07 | passou | `ecf064a` | [T07](../qa/f01-incremento-3.md#t07) | — |
+| T08 | passou | `ecf064a` | [T08](../qa/f01-incremento-3.md#t08) | — |
+| T09 | parcial | `ecf064a` | [T09](../qa/f01-incremento-3.md#t09) | Confirmar uma única fala de sucesso por tentativa no NVDA. |
+| T10 | passou | `ecf064a` | [T10](../qa/f01-incremento-3.md#t10) | — |
+| T11 | passou | `ecf064a` | [T11](../qa/f01-incremento-3.md#t11) | — |
+| T12 | parcial | `ecf064a` | [T12](../qa/f01-incremento-3.md#t12) | Repetir a jornada com o controle nativo de zoom a 200% e 400%. |
+| T13 | parcial | `ecf064a` | [T13](../qa/f01-incremento-3.md#t13) | Obter pontuação de Performance e TBT no Lighthouse. |
+| T14 | parcial | `ecf064a` | [T14](../qa/f01-incremento-3.md#t14) | Confirmar a fala de limpeza em leitor de tela real. |
+| T15 | passou | `ecf064a` | [T15](../qa/f01-incremento-3.md#t15) | — |
+| A01 | passou | `ecf064a` | [A01](../qa/f01-incremento-3.md#a01) | — |
+| A02 | parcial | `ecf064a` | [A02](../qa/f01-incremento-3.md#a02) | Executar o fluxo com fala e foco reais no NVDA. |
+| A03 | parcial | `ecf064a` | [A03](../qa/f01-incremento-3.md#a03) | Validar o alto contraste no Windows e a leitura do conteúdo dentro dos mockups. |
+| A04 | parcial | `ecf064a` | [A04](../qa/f01-incremento-3.md#a04) | Confirmar zoom nativo a 200% e 400% e espaçamento aumentado. |
+| A05 | passou | `ecf064a` | [A05](../qa/f01-incremento-3.md#a05) | — |
+| A06 | passou | `ecf064a` | [A06](../qa/f01-incremento-3.md#a06) | — |
+| C01 | passou | `ecf064a` | [C01](../qa/f01-incremento-3.md#c01) | — |
+| D01 | parcial | `ecf064a` | [D01](../qa/f01-incremento-3.md#d01) | Medir Performance e TBT no Lighthouse no ambiente da auditoria final. |
+| E01 | passou | `ecf064a` | [E01](../qa/f01-incremento-3.md#e01) | — |
+| F01 | parcial | `ecf064a` | [F01](../qa/f01-incremento-3.md#f01) | Confirmar a fala real dos estados e efeitos assíncronos na auditoria integrada. |
+| S01 | passou | `ecf064a` | [S01](../qa/f01-incremento-3.md#s01) | — |
 
 ## Resultados visuais complementares
 
 | ID | Resultado | Revisão | Evidência | Pendência |
 | --- | --- | --- | --- | --- |
-| CV01 | passou | `4e6a80e` | [CV01](../qa/f01-incremento-2.md#cv01) | — |
-| CV02 | parcial | `4e6a80e` | [CV02](../qa/f01-incremento-2.md#cv02) | Verificar foco de campos, sumário e painel sticky do resumo no Incremento 3. |
-| CV03 | parcial | `4e6a80e` | [CV03](../qa/f01-incremento-2.md#cv03) | Rever alto contraste no Windows real e contraste dos componentes de orçamento. |
-| CV04 | parcial | `4e6a80e` | [CV04](../qa/f01-incremento-2.md#cv04) | Validar estados de erro, resumo desatualizado e fallback manual no Incremento 3. |
-| CV05 | parcial | `4e6a80e` | [CV05](../qa/f01-incremento-2.md#cv05) | Revalidar zoom nativo e refluxo após a implementação do orçamento. |
+| CV01 | passou | `ecf064a` | [CV01](../qa/f01-incremento-3.md#cv01) | — |
+| CV02 | passou | `ecf064a` | [CV02](../qa/f01-incremento-3.md#cv02) | — |
+| CV03 | parcial | `ecf064a` | [CV03](../qa/f01-incremento-3.md#cv03) | Confirmar a apresentação no modo de alto contraste do Windows. |
+| CV04 | passou | `ecf064a` | [CV04](../qa/f01-incremento-3.md#cv04) | — |
+| CV05 | parcial | `ecf064a` | [CV05](../qa/f01-incremento-3.md#cv05) | Repetir refluxo com zoom nativo a 200% e 400%. |
 
-No fechamento da jornada após os demais incrementos, seguir o [roteiro de QA](../qa/revisao.md#fechamento-da-jornada-spec--auditoria) e manter a coerência documental com `node padrao-frontend/qa/verificar-jornada.mjs`.
+A auditoria integrada permanece pendente de fechamento conforme o [roteiro de QA](../qa/revisao.md#fechamento-da-jornada-spec--auditoria).
