@@ -11,6 +11,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -18,16 +19,23 @@ export function MobileMenu({ items }: MobileMenuProps) {
     firstLinkRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      const active = document.activeElement;
+      if (event.key === 'Escape' && (triggerRef.current === active || panelRef.current?.contains(active))) {
         event.preventDefault();
         setOpen(false);
         triggerRef.current?.focus();
       }
     };
 
-    const mediaQuery = window.matchMedia('(min-width: 1024px)');
+    const mediaQuery = window.matchMedia('(min-width: 64rem)');
     const handleViewportChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
+        const active = document.activeElement;
+        if (active === triggerRef.current || panelRef.current?.contains(active)) {
+          const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('#navegacao-desktop a'));
+          const equivalent = links.find(link => active instanceof HTMLAnchorElement && link.hash === active.hash);
+          (equivalent ?? links[0])?.focus();
+        }
         setOpen(false);
       }
     };
@@ -47,7 +55,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
   }
 
   return (
-    <div className="lg:hidden">
+    <>
       <button
         ref={triggerRef}
         type="button"
@@ -55,7 +63,7 @@ export function MobileMenu({ items }: MobileMenuProps) {
         aria-controls="menu-navegacao-mobile"
         aria-label={open ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
         onClick={() => setOpen((current) => !current)}
-        className="nexo-forced-border inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-control border border-control-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors duration-150 hover:border-selected-border hover:bg-brand-tint hover:text-brand-text cursor-pointer"
+        className="nexo-transition nexo-forced-border inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-control border border-control-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground hover:border-selected-border hover:bg-brand-tint hover:text-brand-text lg:hidden"
       >
         <svg
           aria-hidden="true"
@@ -76,38 +84,37 @@ export function MobileMenu({ items }: MobileMenuProps) {
         <span>{open ? 'Fechar' : 'Menu'}</span>
       </button>
 
-      {open ? (
-        <div
-          id="menu-navegacao-mobile"
-          className="absolute inset-x-0 top-full z-40 border-b border-border bg-surface shadow-overlay"
-        >
-          <nav
-            aria-label="Navegação principal móvel"
-            className="mx-auto flex w-full max-w-[75rem] flex-col gap-1 px-4 py-4 sm:px-6"
+      <nav
+        ref={panelRef}
+        id="menu-navegacao-mobile"
+        hidden={!open}
+        aria-label="Navegação principal móvel"
+        className="nexo-mobile-nav"
+      >
+        {items.map((item, index) => (
+          <a
+            key={item.href}
+            ref={index === 0 ? firstLinkRef : undefined}
+            href={item.href}
+            onClick={() => {
+              document.getElementById(item.href.slice(1))?.focus({ preventScroll: true });
+              setOpen(false);
+            }}
+            className="nexo-transition inline-flex min-h-11 items-center rounded-control px-3 py-2 text-base font-medium text-foreground no-underline hover:bg-brand-tint hover:text-brand-text"
           >
-            {items.map((item, index) => (
-              <a
-                key={item.href}
-                ref={index === 0 ? firstLinkRef : undefined}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="inline-flex min-h-11 items-center rounded-control px-3 py-2 text-base font-medium text-foreground no-underline transition-colors duration-150 hover:bg-brand-tint hover:text-brand-text"
-              >
-                {item.label}
-              </a>
-            ))}
-            <div className="mt-2 border-t border-border pt-3">
-              <button
-                type="button"
-                onClick={handleCloseAndReturnFocus}
-                className="nexo-forced-border inline-flex min-h-11 w-full items-center justify-center rounded-control border border-control-border bg-surface px-4 py-2 text-sm font-semibold text-foreground transition-colors duration-150 hover:border-selected-border hover:bg-brand-tint hover:text-brand-text cursor-pointer"
-              >
-                Fechar menu
-              </button>
-            </div>
-          </nav>
+            {item.label}
+          </a>
+        ))}
+        <div className="mt-2 border-t border-border pt-3">
+          <button
+            type="button"
+            onClick={handleCloseAndReturnFocus}
+            className="nexo-transition nexo-forced-border inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-control border border-control-border bg-surface px-4 py-2 text-sm font-semibold text-foreground hover:border-selected-border hover:bg-brand-tint hover:text-brand-text"
+          >
+            Fechar menu
+          </button>
         </div>
-      ) : null}
-    </div>
+      </nav>
+    </>
   );
 }

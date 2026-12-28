@@ -1,5 +1,6 @@
 @import "tailwindcss" source("./");
 @import "./styles/nexo-tokens.css";
+@import "./styles/institucional.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
@@ -57,8 +58,14 @@
     outline-offset: var(--nexo-comp-focus-offset);
   }
 
-  [id] {
-    scroll-margin-top: var(--nexo-scroll-offset);
+  [tabindex="-1"][id] {
+    scroll-margin-block-start: var(--ds-space-16);
+  }
+
+  @media (min-width: 64rem) and (min-height: 44rem) {
+    html {
+      scroll-padding-block-start: var(--nexo-scroll-offset);
+    }
   }
 }
 
@@ -67,6 +74,7 @@
   left: 1rem;
   top: -8rem;
   z-index: 50;
+  max-inline-size: calc(100% - 2rem);
   border: 2px solid var(--ds-focus-ring);
   border-radius: var(--nexo-comp-button-radius);
   background-color: var(--ds-surface);

@@ -56,7 +56,7 @@ export function ThemeToggle() {
         type="button"
         onClick={handleToggle}
         aria-pressed={isDark}
-        className="nexo-forced-border inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-control-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground transition-colors duration-150 hover:border-selected-border hover:bg-brand-tint hover:text-brand-text aria-pressed:border-selected-border aria-pressed:bg-brand-tint aria-pressed:text-brand-text cursor-pointer"
+        className="nexo-transition nexo-forced-border inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-control border border-control-border bg-surface px-3.5 py-2 text-sm font-semibold text-foreground hover:border-selected-border hover:bg-brand-tint hover:text-brand-text aria-pressed:border-selected-border aria-pressed:bg-brand-tint aria-pressed:text-brand-text"
       >
         <svg
           aria-hidden="true"

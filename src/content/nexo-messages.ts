@@ -12,22 +12,18 @@ export const NEXO_MESSAGES: Record<NexoMessageKey, NexoMessageEntry> = rawMessag
 
 export interface NavDestination {
   readonly label: string;
-  readonly href: string;
+  readonly href: `#${string}`;
 }
 
-/**
- * Âncoras efetivamente existentes no Incremento 1 (Fundação técnica).
- * As âncoras das seções completas (#servicos, #metodologia, #portfolio, #faq, #orcamento)
- * serão habilitadas conforme os Incrementos 2 e 3 forem implementados, evitando links quebrados.
- */
 export const SHELL_NAV_DESTINATIONS: readonly NavDestination[] = [
-  { label: 'Visão geral', href: '#conteudo-principal' },
-  { label: 'Fundação técnica', href: '#fundacao' },
-  { label: 'Sobre a demonstração', href: '#rodape' },
-] as const;
+  { label: 'Soluções', href: '#servicos' },
+  { label: 'Como trabalhamos', href: '#metodologia' },
+  { label: 'Portfólio', href: '#portfolio' },
+  { label: 'Perguntas frequentes', href: '#faq' },
+];
 
 export const SITE_SEO_METADATA = {
   title: 'Nexo Studio | Sites, sistemas web e UI/UX Design sob medida',
   description:
-    'Conheça as soluções da Nexo Studio em sites institucionais, landing pages, sistemas web e UI/UX Design. Organize seu projeto e copie o resumo do orçamento.',
+    'Conheça as soluções da Nexo Studio em sites institucionais, landing pages, sistemas web e UI/UX Design.',
 } as const;
