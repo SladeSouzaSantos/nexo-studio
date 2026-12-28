@@ -1,0 +1,1 @@
+Revise [fluxo] em [contexto]. O movimento deve ajudar a [objetivo]. Intensidade [discreta ou narrativa]. Restrições [bibliotecas e orçamento]. Compare a experiência padrão e reduzida. Meça o que estiver disponível.

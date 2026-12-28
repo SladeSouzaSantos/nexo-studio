@@ -1,0 +1,10 @@
+{
+  "nome": "meu-projeto",
+  "perfil": "site",
+  "ui": "react",
+  "stack": "next",
+  "linguagem": "ts",
+  "estilo": "tailwind",
+  "skill": true,
+  "contextify": true
+}

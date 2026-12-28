@@ -1,0 +1,8 @@
+{
+  "MCP_LOADING": {"title":"Carregando ferramentas","message":"Aguarde a consulta ao catálogo.","action_label":""},
+  "MCP_EMPTY": {"title":"Catálogo vazio","message":"Nenhuma ferramenta está disponível neste catálogo.","action_label":""},
+  "MCP_NO_MATCH": {"title":"Nenhum resultado","message":"Altere o termo ou limpe a busca para ver todas as ferramentas.","action_label":"Limpar busca"},
+  "MCP_LOAD_ERROR": {"title":"Falha ao consultar o catálogo","message":"Tente carregar a lista de ferramentas novamente.","action_label":"Tentar novamente"},
+  "MCP_DENIED": {"title":"Acesso restrito","message":"Confira se você entrou com a conta autorizada para consultar o catálogo.","action_label":""},
+  "MCP_READY": {"title":"Catálogo carregado","message":"As ferramentas disponíveis estão na lista.","action_label":""}
+}

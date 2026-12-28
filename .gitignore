@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.output/
+.svelte-kit/
+.astro/
+.expo/
+.angular/
+.dart_tool/
+.flutter-plugins-dependencies
+.env*
+!.env.example
+*.log
+*.tsbuildinfo
+.DS_Store

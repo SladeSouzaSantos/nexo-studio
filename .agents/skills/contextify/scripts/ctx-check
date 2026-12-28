@@ -1,0 +1,38 @@
+#!/bin/sh
+# ctx-check - contextify's freshness check. Resolves the installation path and
+# runs ctx_check.py on every check. POSIX sh; see SCRIPTS-SPEC.md.
+# Exit: 0 empty stdout = fresh; 0 with stdout = drift; 3 = no stamp (0 under --ci, --git); 1 = broke.
+set -f
+
+# DISCOVERY_GLOBS_BEGIN
+DISCOVERY_GLOBS='package.json */package.json packages/*/package.json apps/*/package.json
+package-lock.json pnpm-lock.yaml yarn.lock bun.lockb bun.lock
+pnpm-workspace.yaml lerna.json nx.json turbo.json
+tsconfig.json tsconfig.*.json
+Makefile makefile GNUmakefile justfile Justfile .justfile
+pyproject.toml setup.py setup.cfg requirements.txt Pipfile poetry.lock
+uv.lock tox.ini noxfile.py
+Cargo.toml Cargo.lock go.mod go.work Gemfile pom.xml build.gradle
+build.gradle.kts settings.gradle settings.gradle.kts
+Dockerfile */Dockerfile docker-compose.yml docker-compose.yaml compose.yml
+compose.yaml
+.github/workflows/*.yml .github/workflows/*.yaml .gitlab-ci.yml
+.env.example .env.sample .env.template
+vercel.json netlify.toml fly.toml render.yaml Procfile serverless.yml
+amplify.yml apprunner.yaml cdk.json
+AGENTS.md CLAUDE.md GEMINI.md .github/copilot-instructions.md
+.cursor/rules/contextify.mdc'
+# DISCOVERY_GLOBS_END
+
+# The index-only key cannot prove claimed source or provenance freshness. Until a
+# complete cache key is available, share the authoritative offline checker.
+case "$0" in
+  */*) SELF=$0 ;;
+  *) SELF=$(command -v "$0") ;;
+esac
+SELF_DIR=$(CDPATH= cd -- "$(dirname -- "$SELF")" && pwd) || exit 1
+command -v python3 >/dev/null 2>&1 || {
+  echo "contextify: check failed: python3 not found" >&2
+  exit 1
+}
+exec python3 "$SELF_DIR/ctx_check.py" "$@"

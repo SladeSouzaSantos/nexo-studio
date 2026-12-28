@@ -1,0 +1,9 @@
+# Auditoria de entrega
+
+Compare a implementação com os critérios da spec e o roteiro de QA. Priorize bloqueios, exposição de dados e operações duplicadas. Combinar inspeção, testes automáticos e tarefas manuais. Cobrir temas, texto ampliado, leitor de tela, teclado ou toque, responsividade, movimento reduzido, falha, restrições e métricas. Diferenciar inspeção estática de execução real. Não declarar conformidade integral com base em automação.
+
+Entregue achados por impacto com localização, reprodução, esperado, observado, correção e reteste. Relacione IDs a evidências, lacunas e riscos residuais. Não alterar em modo revisão.
+
+No fechamento, siga o protocolo de spec ↔ auditoria em qa/revisao.md. Em modo correção autorizada, atualize critérios e regras apenas se a decisão estiver autorizada e o reteste a confirmar. Espelhe ID, resultado, revisão e pendência, ligue a spec à evidência e preserve o histórico. Se a decisão ou reteste estiver pendente, não declare aprovação; registre o subconjunto comprovado e o restante. Falha conhecida prevalece sobre parcial. A02 exige fala e foco de leitor real no escopo declarado; evidência simulada não a substitui. Execute a verificação documental ou revisão equivalente. No modo revisão, entregue os achados e as mudanças propostas, sem editar. Informe bloqueios, responsável e próxima ação para outro agente retomar.
+
+Quando a alteração envolver o contexto técnico, siga a verificação de contexto recomendada no roteiro local. Registre o resultado de check ou a razão de sua dispensa separadamente dos testes e da coerência da jornada. Se a ferramenta não estiver disponível, indique a alternativa local e a limitação sem inventar execução. Recomende a próxima ação técnica em pt-BR, com **(recomendado)** nas alternativas justificadas; não aplique init, update, accept ou hooks sem autorização explícita.

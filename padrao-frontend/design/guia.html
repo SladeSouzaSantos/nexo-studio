@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phasscode · Guia de interface</title>
+<style>
+/* Base web. Importar uma única vez. */
+:root {
+  color-scheme: light;
+  --ds-background: #F8FAFC;
+  --ds-surface: #FFFFFF;
+  --ds-foreground: #0F172A;
+  --ds-muted: #475569;
+  --ds-border: #CBD5E1;
+  --ds-control-border: #64748B;
+  --ds-primary: #334155;
+  --ds-primary-hover: #1E293B;
+  --ds-primary-foreground: #FFFFFF;
+  --ds-focus-ring: #334155;
+  --ds-success: #166534;
+  --ds-error: #B91C1C;
+  --ds-warning: #92400E;
+  --ds-info: #1D4ED8;
+  --ds-font-sans: Geist, system-ui, sans-serif;
+  --ds-font-mono: "Geist Mono", ui-monospace, monospace;
+  --ds-leading-body: 1.5;
+  --ds-leading-title: 1.25;
+  --ds-duration-fast: 120ms;
+  --ds-duration-normal: 180ms;
+  --ds-ease: cubic-bezier(.2, 0, 0, 1);
+  --ds-shadow-overlay: 0 12px 32px rgb(15 23 42 / .14);
+  --ds-radius-pill: 9999px;
+  --ds-text-12: 0.75rem;
+  --ds-text-14: 0.875rem;
+  --ds-text-16: 1rem;
+  --ds-text-18: 1.125rem;
+  --ds-text-20: 1.25rem;
+  --ds-text-24: 1.5rem;
+  --ds-text-32: 2rem;
+  --ds-text-40: 2.5rem;
+  --ds-space-4: 0.25rem;
+  --ds-space-8: 0.5rem;
+  --ds-space-12: 0.75rem;
+  --ds-space-16: 1rem;
+  --ds-space-24: 1.5rem;
+  --ds-space-32: 2rem;
+  --ds-space-48: 3rem;
+  --ds-space-64: 4rem;
+  --ds-radius-4: 0.25rem;
+  --ds-radius-8: 0.5rem;
+  --ds-radius-12: 0.75rem;
+  --ds-radius-16: 1rem;
+  --ds-weight-400: 400;
+  --ds-weight-500: 500;
+  --ds-weight-600: 600;
+  --ds-weight-700: 700;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ds-background: #0F172A;
+  --ds-surface: #1E293B;
+  --ds-foreground: #F8FAFC;
+  --ds-muted: #CBD5E1;
+  --ds-border: #334155;
+  --ds-control-border: #94A3B8;
+  --ds-primary: #CBD5E1;
+  --ds-primary-hover: #E2E8F0;
+  --ds-primary-foreground: #0F172A;
+  --ds-focus-ring: #CBD5E1;
+  --ds-success: #86EFAC;
+  --ds-error: #FCA5A5;
+  --ds-warning: #FCD34D;
+  --ds-info: #93C5FD;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-fast: 0ms;
+    --ds-duration-normal: 0ms;
+  }
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--ds-background);color:var(--ds-foreground);font:1rem/1.5 var(--ds-font-sans);--accent:#5736c6;--tint:#ebe7ff;--line:var(--ds-border);--ink:var(--ds-foreground);--sub:var(--ds-muted)}
+html[data-theme=dark] body{--accent:#c5b9ff;--tint:#342c58}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ds-focus-ring);outline-offset:4px}
+.skip{position:absolute;left:1rem;top:-8rem;background:var(--ds-surface);padding:1rem;z-index:4}.skip:focus{top:1rem}
+header,.row,.brand,.tools,nav a,.family,.size{display:flex;align-items:center;gap:12px}
+header{border-bottom:1px solid var(--line);background:var(--ds-surface);justify-content:space-between;padding:16px max(5vw,calc((100vw - 1300px)/2));flex-wrap:wrap}
+.brand{font-size:1.22rem;font-weight:750;letter-spacing:-.06em;gap:8px}
+.brand svg{color:var(--accent)}
+.label,code,.num,.label2{font: .8rem/1.5 var(--ds-font-mono);letter-spacing:.04em}
+.label{color:var(--accent);font-weight:bold;text-transform:uppercase;letter-spacing:.12em}
+.label2,.num,p{color:var(--sub)}
+button,input,select{font:inherit;color:inherit;background:var(--ds-surface);border:1px solid var(--ds-control-border);border-radius:var(--ds-radius-8);min-height:46px;padding:10px 15px;max-width:100%;min-width:0}
+button,select{cursor:pointer}button{font-weight:600;font-size:.92rem;transition:background-color var(--ds-duration-fast) var(--ds-ease)}
+button:hover{background:var(--tint)}button:active{box-shadow:inset 0 0 0 2px currentColor}
+.primary{background:var(--ds-primary);color:var(--ds-primary-foreground);border-color:transparent}.primary:hover{background:var(--ds-primary-hover)}
+.tools button{display:flex;align-items:center;gap:9px}
+.wrap{width:min(90%,1300px);margin:42px auto 80px;display:grid;grid-template-columns:205px minmax(0,1fr);gap:5vw}
+aside{align-self:start;position:sticky;top:2rem}
+nav{margin:14px 0 26px}nav a{font-size:.92rem;text-decoration:none;min-height:46px;padding:10px;border-radius:8px;font-weight:550}
+nav a:hover,nav a[aria-current]{background:var(--tint);color:var(--accent)}
+nav a[aria-current] .num{color:inherit}aside small{display:block;border-top:1px solid var(--line);padding-top:20px;color:var(--sub)}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.6rem,5.3vw,5.1rem);font-weight:650;max-width:10ch;margin:22px 0}
+h2{font-size:clamp(1.8rem,3.1vw,2.65rem);margin:9px 0 15px}h3{font-size:1.23rem;margin:0 0 12px}
+p{max-width:65ch}main{min-width:0;overflow-wrap:anywhere}
+section{scroll-margin-top:20px;margin:0 0 56px}
+.hero{background:#191831;color:white;isolation:isolate;position:relative;overflow:hidden;padding:clamp(25px,4vw,56px);border-radius:22px}
+.hero p{color:#e1e2f5;max-width:34ch;font-size:1.05rem}.hero .label{color:#c5bbff}.hero svg{position:absolute;right:-10%;width:61%;top:0;height:100%;z-index:-1}
+.heroText{width:56%}
+.row{justify-content:space-between;flex-wrap:wrap}
+.faces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.face,.panel{background:var(--ds-surface);padding:18px;border:1px solid var(--line);border-radius:14px;min-width:0}
+.face{padding:9px}.color{height:78px;border-radius:8px;border:1px solid var(--line);margin-bottom:10px}
+.face strong,.face code{display:block;margin:2px 5px}.face code{color:var(--sub);font-size:.79rem;letter-spacing:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.panel{padding:clamp(18px,2.2vw,30px)}
+.family,.size{justify-content:space-between;border-top:1px solid var(--line);padding:12px 0;flex-wrap:wrap}
+.family:first-child{border:0;padding-top:0}.family span{letter-spacing:-.04em;line-height:1.25}.family code{color:var(--sub)}
+.size{display:grid;grid-template-columns:3.6rem 1fr 3rem;gap:8px}
+.bar{height:13px;background:var(--accent);border-radius:3px;display:block;max-width:100%}
+.radius{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:20px}
+.radius code{display:grid;place-items:center;width:52px;height:52px;background:var(--tint);color:var(--accent);border:1px solid}
+label{font-weight:600;font-size:.93rem;display:block;margin:16px 0 6px} input,select{display:block;width:100%}
+#hits{padding:0;list-style:none}#hits li{padding:10px 0;border-bottom:1px solid var(--line)}
+#status{margin-top:17px;color:var(--ds-info);font-weight:600}
+#sample{border-left:4px solid currentColor;padding-left:16px;margin-top:22px}
+#sample strong{font-size:1.12rem}#sample p{margin-top:6px;color:var(--ink)}
+#copyText{font-size:clamp(1.6rem,3vw,2.25rem);max-width:24ch;margin:16px 0}
+#copyDemo{margin-top:20px}.panel p+p,.panel p+button{margin-top:14px}
+.note{font-size:.92rem;margin-top:18px}
+#checks{margin:20px 0 16px}#checks label{display:flex;gap:14px;align-items:start;border-top:1px solid var(--line);padding:14px 0;margin:0;cursor:pointer;font-size:1rem;font-weight:450}
+input[type=checkbox]{flex:0 0 23px;width:23px;height:23px;min-height:0;accent-color:var(--accent);margin:1px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:350px;overflow:auto;font: .9rem/1.7 var(--ds-font-mono);margin:18px 0 0}
+summary{font-weight:650;cursor:pointer;padding:12px 0}details{margin-top:14px}
+footer{border-top:1px solid var(--line);padding:22px 0}
+@media(max-width:1020px){.wrap{display:block;margin-top:16px}aside{position:static}aside small,aside>.label{display:none}nav{display:flex;flex-wrap:wrap;gap:4px}nav a{font-size:.86rem;gap:6px}}
+@media(max-width:730px){.pair{grid-template-columns:minmax(0,1fr)}.heroText{width:100%}.hero svg{position:relative;display:block;width:100%;height:165px;right:0;margin:10px 0 -24px}.hero{padding-bottom:0}.tools .label2{display:none}.faces{grid-template-columns:repeat(2,minmax(0,1fr))}.face code{font-size:.75rem}nav{display:grid;grid-template-columns:1fr 1fr}nav a{padding:6px;min-width:0;overflow-wrap:anywhere}.brand{font-size:1.08rem}header{gap:8px}.tools button{padding:8px 10px}.wrap{margin-bottom:0}section{margin-bottom:40px}}
+@media(max-width:385px){.faces{grid-template-columns:1fr}.tools button svg{display:none}nav a .num{display:none}}
+@media(max-height:560px){aside{position:static}}
+</style></head>
+<body>
+<a class="skip" href="#principal">Ir para o conteúdo</a>
+<header><div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M2 28 14 5h8L10 28zm12 3L26 8h8L22 31z"/></svg>phasscode</div>
+<div class="tools"><span class="label2">GUIA DE INTERFACE / 1.0</span><button type="button" id="theme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Tema escuro</button></div></header>
+<div class="wrap"><aside><div class="label">Nesta página</div><nav aria-label="Seções">
+<a href="#inicio" aria-current="location"><span class="num">00</span>Visão geral</a>
+<a href="#cores"><span class="num">01</span>Cores</a>
+<a href="#escala"><span class="num">02</span>Escalas</a>
+<a href="#componentes"><span class="num">03</span>Componentes</a>
+<a href="#conteudo"><span class="num">04</span>Copy e UX</a>
+<a href="#revisao"><span class="num">05</span>Revisão</a>
+<a href="#tokens"><span class="num">06</span>Tokens CSS</a></nav>
+<small>Referência para sites, sistemas e aplicativos. Os exemplos funcionam localmente.</small></aside>
+<main id="principal" tabindex="-1">
+<section id="inicio" class="hero"><div class="heroText"><div class="label">00 / Design system</div><h1>Guia de interface</h1><p>Explore as cores, teste uma interação e veja como o texto muda em cada estado.</p></div>
+<svg aria-hidden="true" viewBox="0 0 500 400" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="wave" x1="0" y1="1" x2=".85" y2=".1"><stop stop-color="#77fbe2"/><stop offset=".45" stop-color="#9b9eff"/><stop offset="1" stop-color="#dfadff"/></linearGradient></defs><g fill="none" stroke="url(#wave)" stroke-width="1.6"><ellipse cx="100.0" cy="269.0" rx="48.0" ry="140.0" transform="rotate(-63.0 100.0 269.0)"/><ellipse cx="103.3" cy="268.9" rx="49.6" ry="141.3" transform="rotate(-61.5 103.3 268.9)"/><ellipse cx="106.6" cy="268.6" rx="51.2" ry="142.4" transform="rotate(-59.9 106.6 268.6)"/><ellipse cx="109.9" cy="268.1" rx="52.8" ry="143.5" transform="rotate(-58.4 109.9 268.1)"/><ellipse cx="113.2" cy="267.5" rx="54.4" ry="144.3" transform="rotate(-56.8 113.2 267.5)"/><ellipse cx="116.5" cy="266.6" rx="55.9" ry="145.0" transform="rotate(-55.3 116.5 266.6)"/><ellipse cx="119.7" cy="265.6" rx="57.4" ry="145.5" transform="rotate(-53.8 119.7 265.6)"/><ellipse cx="123.0" cy="264.4" rx="58.9" ry="145.8" transform="rotate(-52.2 123.0 264.4)"/><ellipse cx="126.3" cy="263.0" rx="60.3" ry="146.0" transform="rotate(-50.7 126.3 263.0)"/><ellipse cx="129.6" cy="261.5" rx="61.7" ry="146.0" transform="rotate(-49.2 129.6 261.5)"/><ellipse cx="132.9" cy="259.8" rx="63.0" ry="145.8" transform="rotate(-47.6 132.9 259.8)"/><ellipse cx="136.2" cy="257.9" rx="64.3" ry="145.4" transform="rotate(-46.1 136.2 257.9)"/><ellipse cx="139.5" cy="255.9" rx="65.5" ry="144.9" transform="rotate(-44.5 139.5 255.9)"/><ellipse cx="142.8" cy="253.7" rx="66.6" ry="144.2" transform="rotate(-43.0 142.8 253.7)"/><ellipse cx="146.1" cy="251.4" rx="67.6" ry="143.4" transform="rotate(-41.5 146.1 251.4)"/><ellipse cx="149.4" cy="248.9" rx="68.6" ry="142.3" transform="rotate(-39.9 149.4 248.9)"/><ellipse cx="152.6" cy="246.3" rx="69.5" ry="141.2" transform="rotate(-38.4 152.6 246.3)"/><ellipse cx="155.9" cy="243.6" rx="70.2" ry="139.8" transform="rotate(-36.9 155.9 243.6)"/><ellipse cx="159.2" cy="240.8" rx="70.9" ry="138.4" transform="rotate(-35.3 159.2 240.8)"/><ellipse cx="162.5" cy="237.9" rx="71.5" ry="136.8" transform="rotate(-33.8 162.5 237.9)"/><ellipse cx="165.8" cy="234.9" rx="72.0" ry="135.0" transform="rotate(-32.2 165.8 234.9)"/><ellipse cx="169.1" cy="231.8" rx="72.4" ry="133.2" transform="rotate(-30.7 169.1 231.8)"/><ellipse cx="172.4" cy="228.6" rx="72.7" ry="131.2" transform="rotate(-29.2 172.4 228.6)"/><ellipse cx="175.7" cy="225.4" rx="72.9" ry="129.1" transform="rotate(-27.6 175.7 225.4)"/><ellipse cx="179.0" cy="222.1" rx="73.0" ry="126.9" transform="rotate(-26.1 179.0 222.1)"/><ellipse cx="182.3" cy="218.8" rx="73.0" ry="124.6" transform="rotate(-24.6 182.3 218.8)"/><ellipse cx="185.5" cy="215.4" rx="72.9" ry="122.3" transform="rotate(-23.0 185.5 215.4)"/><ellipse cx="188.8" cy="212.0" rx="72.6" ry="119.9" transform="rotate(-21.5 188.8 212.0)"/><ellipse cx="192.1" cy="208.6" rx="72.3" ry="117.4" transform="rotate(-19.9 192.1 208.6)"/><ellipse cx="195.4" cy="205.2" rx="71.9" ry="114.9" transform="rotate(-18.4 195.4 205.2)"/><ellipse cx="198.7" cy="201.8" rx="71.4" ry="112.4" transform="rotate(-16.9 198.7 201.8)"/><ellipse cx="202.0" cy="198.5" rx="70.7" ry="109.8" transform="rotate(-15.3 202.0 198.5)"/><ellipse cx="205.3" cy="195.1" rx="70.0" ry="107.3" transform="rotate(-13.8 205.3 195.1)"/><ellipse cx="208.6" cy="191.8" rx="69.2" ry="104.7" transform="rotate(-12.3 208.6 191.8)"/><ellipse cx="211.9" cy="188.6" rx="68.3" ry="102.2" transform="rotate(-10.7 211.9 188.6)"/><ellipse cx="215.2" cy="185.4" rx="67.3" ry="99.6" transform="rotate(-9.2 215.2 185.4)"/><ellipse cx="218.5" cy="182.3" rx="66.3" ry="97.2" transform="rotate(-7.6 218.5 182.3)"/><ellipse cx="221.7" cy="179.2" rx="65.1" ry="94.7" transform="rotate(-6.1 221.7 179.2)"/><ellipse cx="225.0" cy="176.3" rx="63.9" ry="92.4" transform="rotate(-4.6 225.0 176.3)"/><ellipse cx="228.3" cy="173.4" rx="62.6" ry="90.1" transform="rotate(-3.0 228.3 173.4)"/><ellipse cx="231.6" cy="170.7" rx="61.3" ry="87.8" transform="rotate(-1.5 231.6 170.7)"/><ellipse cx="234.9" cy="168.0" rx="59.9" ry="85.7" transform="rotate(0.0 234.9 168.0)"/><ellipse cx="238.2" cy="165.5" rx="58.5" ry="83.7" transform="rotate(1.6 238.2 165.5)"/><ellipse cx="241.5" cy="163.2" rx="57.0" ry="81.8" transform="rotate(3.1 241.5 163.2)"/><ellipse cx="244.8" cy="160.9" rx="55.5" ry="80.0" transform="rotate(4.7 244.8 160.9)"/><ellipse cx="248.1" cy="158.8" rx="53.9" ry="78.3" transform="rotate(6.2 248.1 158.8)"/><ellipse cx="251.4" cy="156.9" rx="52.3" ry="76.8" transform="rotate(7.7 251.4 156.9)"/><ellipse cx="254.6" cy="155.1" rx="50.7" ry="75.4" transform="rotate(9.3 254.6 155.1)"/><ellipse cx="257.9" cy="153.5" rx="49.1" ry="74.1" transform="rotate(10.8 257.9 153.5)"/><ellipse cx="261.2" cy="152.1" rx="47.5" ry="73.1" transform="rotate(12.3 261.2 152.1)"/><ellipse cx="264.5" cy="150.8" rx="45.9" ry="72.1" transform="rotate(13.9 264.5 150.8)"/><ellipse cx="267.8" cy="149.7" rx="44.3" ry="71.4" transform="rotate(15.4 267.8 149.7)"/><ellipse cx="271.1" cy="148.8" rx="42.7" ry="70.8" transform="rotate(17.0 271.1 148.8)"/><ellipse cx="274.4" cy="148.1" rx="41.1" ry="70.3" transform="rotate(18.5 274.4 148.1)"/><ellipse cx="277.7" cy="147.5" rx="39.6" ry="70.1" transform="rotate(20.0 277.7 147.5)"/><ellipse cx="281.0" cy="147.2" rx="38.1" ry="70.0" transform="rotate(21.6 281.0 147.2)"/><ellipse cx="284.3" cy="147.0" rx="36.6" ry="70.1" transform="rotate(23.1 284.3 147.0)"/><ellipse cx="287.5" cy="147.0" rx="35.2" ry="70.4" transform="rotate(24.6 287.5 147.0)"/><ellipse cx="290.8" cy="147.3" rx="33.9" ry="70.8" transform="rotate(26.2 290.8 147.3)"/><ellipse cx="294.1" cy="147.7" rx="32.6" ry="71.4" transform="rotate(27.7 294.1 147.7)"/><ellipse cx="297.4" cy="148.2" rx="31.3" ry="72.2" transform="rotate(29.3 297.4 148.2)"/><ellipse cx="300.7" cy="149.0" rx="30.2" ry="73.1" transform="rotate(30.8 300.7 149.0)"/><ellipse cx="304.0" cy="150.0" rx="29.1" ry="74.2" transform="rotate(32.3 304.0 150.0)"/><ellipse cx="307.3" cy="151.1" rx="28.1" ry="75.4" transform="rotate(33.9 307.3 151.1)"/><ellipse cx="310.6" cy="152.4" rx="27.1" ry="76.8" transform="rotate(35.4 310.6 152.4)"/><ellipse cx="313.9" cy="153.9" rx="26.3" ry="78.4" transform="rotate(36.9 313.9 153.9)"/><ellipse cx="317.2" cy="155.6" rx="25.5" ry="80.1" transform="rotate(38.5 317.2 155.6)"/><ellipse cx="320.5" cy="157.4" rx="24.9" ry="81.9" transform="rotate(40.0 320.5 157.4)"/><ellipse cx="323.7" cy="159.4" rx="24.3" ry="83.8" transform="rotate(41.6 323.7 159.4)"/><ellipse cx="327.0" cy="161.5" rx="23.8" ry="85.8" transform="rotate(43.1 327.0 161.5)"/><ellipse cx="330.3" cy="163.8" rx="23.5" ry="87.9" transform="rotate(44.6 330.3 163.8)"/><ellipse cx="333.6" cy="166.2" rx="23.2" ry="90.2" transform="rotate(46.2 333.6 166.2)"/><ellipse cx="336.9" cy="168.7" rx="23.1" ry="92.5" transform="rotate(47.7 336.9 168.7)"/><ellipse cx="340.2" cy="171.4" rx="23.0" ry="94.8" transform="rotate(49.2 340.2 171.4)"/><ellipse cx="343.5" cy="174.2" rx="23.0" ry="97.3" transform="rotate(50.8 343.5 174.2)"/><ellipse cx="346.8" cy="177.1" rx="23.2" ry="99.8" transform="rotate(52.3 346.8 177.1)"/><ellipse cx="350.1" cy="180.0" rx="23.5" ry="102.3" transform="rotate(53.9 350.1 180.0)"/><ellipse cx="353.4" cy="183.1" rx="23.8" ry="104.8" transform="rotate(55.4 353.4 183.1)"/><ellipse cx="356.6" cy="186.2" rx="24.3" ry="107.4" transform="rotate(56.9 356.6 186.2)"/><ellipse cx="359.9" cy="189.4" rx="24.8" ry="110.0" transform="rotate(58.5 359.9 189.4)"/><ellipse cx="363.2" cy="192.7" rx="25.5" ry="112.5" transform="rotate(60.0 363.2 192.7)"/><ellipse cx="366.5" cy="196.0" rx="26.2" ry="115.0" transform="rotate(61.5 366.5 196.0)"/><ellipse cx="369.8" cy="199.4" rx="27.1" ry="117.5" transform="rotate(63.1 369.8 199.4)"/><ellipse cx="373.1" cy="202.8" rx="28.0" ry="120.0" transform="rotate(64.6 373.1 202.8)"/><ellipse cx="376.4" cy="206.1" rx="29.0" ry="122.4" transform="rotate(66.2 376.4 206.1)"/><ellipse cx="379.7" cy="209.5" rx="30.1" ry="124.8" transform="rotate(67.7 379.7 209.5)"/><ellipse cx="383.0" cy="212.9" rx="31.2" ry="127.0" transform="rotate(69.2 383.0 212.9)"/><ellipse cx="386.3" cy="216.3" rx="32.5" ry="129.2" transform="rotate(70.8 386.3 216.3)"/><ellipse cx="389.5" cy="219.7" rx="33.8" ry="131.3" transform="rotate(72.3 389.5 219.7)"/><ellipse cx="392.8" cy="223.0" rx="35.1" ry="133.2" transform="rotate(73.8 392.8 223.0)"/><ellipse cx="396.1" cy="226.3" rx="36.5" ry="135.1" transform="rotate(75.4 396.1 226.3)"/><ellipse cx="399.4" cy="229.5" rx="38.0" ry="136.8" transform="rotate(76.9 399.4 229.5)"/><ellipse cx="402.7" cy="232.6" rx="39.5" ry="138.4" transform="rotate(78.5 402.7 232.6)"/><ellipse cx="406.0" cy="235.7" rx="41.0" ry="139.9" transform="rotate(80.0 406.0 235.7)"/></g></svg></section>
+<section id="cores"><div class="label">01 / Fundamentos</div><h2>Cores por função</h2><p>Alterne o tema para conferir os valores. As cores de feedback acompanham uma mensagem que explica o estado.</p>
+<div class="faces" id="swatches"></div><details><summary>Ver os demais papéis de cor</summary><div class="faces" id="more"></div></details></section>
+<section id="escala"><div class="label">02 / Forma e ritmo</div><h2>Texto, espaço e cantos</h2><p>Os tamanhos partem de uma fonte de 16 px e acompanham os ajustes do navegador.</p>
+<div class="pair"><div class="panel" id="type"></div><div class="panel"><h3>Espaçamento</h3><div id="bars"></div><h3 style="margin-top:24px">Raios de borda</h3><div class="radius" id="radii"></div></div></div></section>
+<section id="componentes"><div class="label">03 / Interação</div><h2>Componentes em uso</h2><p>Experimente buscar “solar” e depois “vento”. Use Tab para conferir o caminho do foco.</p>
+<div class="pair"><div class="panel"><h3>Busca local</h3><label for="term">Nome do projeto</label><input id="term" type="search" autocomplete="off" placeholder="Digite uma palavra"><p role="status" id="status"></p><ul id="hits"></ul><button type="button" id="clear" class="primary">Limpar busca</button></div>
+<div class="panel"><h3>Retorno da interface</h3><label for="state">Estado de exemplo</label><select id="state"><option value="warning">Resultado incerto</option><option value="success">Sucesso confirmado</option><option value="error">Erro de validação</option><option value="info">Carregamento</option></select><div role="status" id="sample" aria-atomic="true"><strong></strong><p></p></div><p class="note">Demonstração local. Nenhuma informação é enviada.</p></div></div></section>
+<section id="conteudo"><div class="label">04 / Linguagem</div><h2>Da promessa à tarefa</h2><p>A copy ajuda a decidir. As mensagens de interface orientam a ação e explicam o resultado.</p>
+<div class="panel" id="copyDemo"><label for="profile">Superfície de exemplo</label><select id="profile"><option value="site">Site de energia solar</option><option value="sistema">Sistema de catálogo</option><option value="app">Aplicativo de vistoria</option></select><div aria-live="polite" aria-atomic="true"><h3 id="copyText"></h3><p id="support"></p><p id="cta"></p><p id="micro"></p></div></div></section>
+<section id="revisao"><div class="label">05 / Acessibilidade</div><h2>Uma primeira revisão</h2><p>Marque apenas o que verificou na sua interface. As marcações duram até recarregar esta página.</p>
+<div id="checks"></div><div class="row"><strong role="status" id="total"></strong><button id="reset" type="button">Limpar marcações</button></div><p class="note">Esta amostra não comprova conformidade. Registre ambiente, resultado e evidências no roteiro de QA.</p></section>
+<section id="tokens"><div class="label">06 / Implementação</div><h2>Tokens CSS</h2><p>A folha contém os dois temas e a preferência de movimento reduzido. A identidade violeta pertence a este guia.</p><details class="panel"><summary>Consultar CSS da base</summary><pre tabindex="0" aria-label="Código dos tokens"></pre></details></section>
+<footer class="row"><span class="label2">PHASSCODE / 1.0</span><a href="#inicio">Voltar ao início ↑</a></footer>
+</main></div>
+<script>
+const by=id=>document.getElementById(id);
+const create=(tag,text='',className='')=>{const el=document.createElement(tag);el.textContent=text;el.className=className;return el};
+const labels={'background':'Fundo','surface':'Superfície','foreground':'Texto','primary':'Ação','success':'Sucesso','warning':'Atenção','error':'Erro','info':'Informação','muted':'Texto de apoio','border':'Divisória','control-border':'Contorno','primary-hover':'Ação em hover','primary-foreground':'Texto sobre ação','focus-ring':'Foco'};
+function paint(){
+  by('swatches').replaceChildren();by('more').replaceChildren();
+  Object.entries(labels).forEach(([key,label],i)=>{
+    const name='--ds-'+key,c=getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const box=create('div','','face'),color=create('div','','color');
+    color.style.background=c;box.append(color,create('strong',label),create('code',c),create('code',name));
+    by(i<8?'swatches':'more').append(box);
+  });
+}
+by('theme').onclick=()=>{
+  const dark=document.documentElement.dataset.theme!=='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  by('theme').setAttribute('aria-pressed',String(dark));paint()
+};paint();
+for(const n of [40,32,24,20,18,16,14,12]){
+ const row=create('div','','family'),title=create('span',n>=24?'Projeto':n>=16?'Visão geral':'Atualizado hoje');
+ title.style.fontSize='var(--ds-text-'+n+')';title.style.fontWeight=n>=20?650:400;
+ row.append(title,create('code',n/16+'rem'));by('type').append(row);
+}
+for(const n of [4,8,12,16,24,32,48,64]){
+ const line=create('div','','size'),bar=create('span','','bar');bar.style.width='var(--ds-space-'+n+')';
+ line.append(create('code',n+' px'),bar,create('code',n/4+'×'));by('bars').append(line);
+}
+for(const n of [4,8,12,16,'pill']){const r=create('code',n);r.style.borderRadius='var(--ds-radius-'+n+')';by('radii').append(r)}
+function search(){
+ const term=by('term').value.toLocaleLowerCase('pt-BR').trim();
+ const hits=['Painel solar','Catálogo de projetos','Agenda de visitas'].filter(t=>t.toLocaleLowerCase('pt-BR').includes(term));
+ by('hits').replaceChildren(...hits.map(t=>create('li',t)));
+ by('status').textContent=hits.length===0?'Nenhum resultado. Altere o termo ou limpe a busca.':hits.length===1?'1 projeto encontrado':hits.length+' projetos encontrados';
+}
+by('term').oninput=search;by('clear').onclick=()=>{by('term').value='';search();by('term').focus()};search();
+function state(){
+ const key=by('state').value;
+ const [title,copy]={warning:['Envio sem confirmação','Confira a lista de visitas antes de enviar novamente.'],success:['Visita registrada','A visita já aparece na sua lista.'],error:['Confira a data','Use o formato dia/mês/ano, como 15/08/2026.'],info:['Carregando visitas','Aguarde a consulta à lista de visitas.']}[key];
+ by('sample').style.color='var(--ds-'+key+')';by('sample').firstElementChild.textContent=title;by('sample').lastElementChild.textContent=copy;
+}
+by('state').onchange=state;state();
+function copy(){
+ const values={site:['O que separar antes de pedir um orçamento solar?','Veja quais dados da conta ajudam a explicar seu consumo.','Ver o que separar','Você pode consultar este guia sem enviar documentos.'],sistema:['Encontre uma ferramenta','Busque pelo nome para conferir os parâmetros da ferramenta.','Consultar catálogo','Nenhum resultado. Altere o termo ou limpe a busca.'],app:['Registre a visita enquanto estiver no local','Anote o que observou e inclua uma foto se precisar.','Iniciar vistoria','Você pode continuar sem foto.']}[by('profile').value];
+ ['copyText','support','cta','micro'].forEach((id,i)=>by(id).textContent=['','','Ação sugerida · ','Mensagem de apoio · '][i]+values[i])
+}by('profile').onchange=copy;copy();
+const tasks=['Concluí o fluxo com teclado ou navegação assistiva da plataforma.','Conferi nomes, erros e anúncios com leitor de tela.','Verifiquei contraste e foco nos temas disponíveis.','Ampliei o texto e testei a menor largura suportada.','Testei movimento reduzido e uma alternativa aos gestos.','Simulei perda de rede e conferi a recuperação sem duplicidade.'];
+tasks.forEach(t=>{const l=create('label'),c=create('input');c.type='checkbox';l.append(c,document.createTextNode(t));by('checks').append(l)});
+function count(){by('total').textContent=document.querySelectorAll('#checks :checked').length+' de '+tasks.length+' verificações'}
+by('checks').onchange=count;by('reset').onclick=()=>{by('checks').querySelectorAll('input').forEach(el=>el.checked=false);count()};count();
+document.querySelector('pre').textContent=document.querySelector('style').textContent.split('*{box-sizing')[0].trim();
+function active(){const target=[...document.querySelectorAll('section')].filter(el=>el.getBoundingClientRect().top<innerHeight*.35).pop()||by('inicio');
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}
+addEventListener('scroll',active,{passive:true});active();
+</script></body></html>

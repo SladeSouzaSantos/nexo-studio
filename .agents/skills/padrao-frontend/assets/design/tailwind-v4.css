@@ -1,0 +1,23 @@
+/* Ponte opcional. Revisar os nomes existentes antes de importar. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@theme inline {
+  --color-background: var(--ds-background);
+  --color-surface: var(--ds-surface);
+  --color-foreground: var(--ds-foreground);
+  --color-muted: var(--ds-muted);
+  --color-border: var(--ds-border);
+  --color-control-border: var(--ds-control-border);
+  --color-primary: var(--ds-primary);
+  --color-primary-hover: var(--ds-primary-hover);
+  --color-primary-foreground: var(--ds-primary-foreground);
+  --color-focus-ring: var(--ds-focus-ring);
+  --color-success: var(--ds-success);
+  --color-error: var(--ds-error);
+  --color-warning: var(--ds-warning);
+  --color-info: var(--ds-info);
+  --font-sans: var(--ds-font-sans);
+  --font-mono: var(--ds-font-mono);
+  --radius-control: var(--ds-radius-8);
+  --radius-panel: var(--ds-radius-16);
+  --shadow-overlay: var(--ds-shadow-overlay);
+}

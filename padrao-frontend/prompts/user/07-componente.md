@@ -1,0 +1,1 @@
+Implemente [componente] para [plataforma] em [destino]. Contrato [entradas e eventos]. Estados [IDs]. Reutilize [primitivos, tokens e catálogo]. Teste [interação principal e falha]. Não altere a API pública sem identificar o impacto.

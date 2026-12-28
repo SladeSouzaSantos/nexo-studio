@@ -1,0 +1,14 @@
+interface:
+  display_name: Padrão de front-end
+  short_description: Planeje, implemente e revise interfaces acessíveis
+  default_prompt: Use $padrao-frontend para estruturar uma interface a partir do briefing
+    e testar o fluxo principal.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

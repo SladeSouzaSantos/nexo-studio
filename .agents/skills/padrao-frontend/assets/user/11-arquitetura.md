@@ -1,0 +1,1 @@
+Modo [planejamento ou implementação]. Estruture [jornada] em [projeto]. Stack [confirmada]. Fontes [contrato, spec e design]. Restrições [limites]. Demonstre como cada estado chega à UI e como verificar a entrega.

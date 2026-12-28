@@ -1,0 +1,5 @@
+Audite [jornada ou mudança] em [ambiente] usando [spec, QA e critérios]. Modo [revisão ou correção autorizada]. Teste [cenários críticos]. Indique o que impede entregar e o que ainda depende de validação humana.
+
+Leia a spec e a auditoria mais recente antes de começar. Use as ferramentas disponíveis ou equivalentes que produzam a mesma evidência, sem tornar MCPs ou Contextify obrigatórios. Identifique as decisões autorizadas e as novas propostas. Em correção autorizada, feche a jornada atualizando os resultados nos dois documentos, com revisão testada, links e pendências; em revisão, proponha essas atualizações sem editar. Registre a verificação de coerência separadamente dos testes funcionais e humanos.
+
+Se houver mudanças estruturais ou suspeita de contexto desatualizado, indique se o Contextify é recomendado, por quê, e use a verificação local somente leitura se disponível e pertinente. Apresente alternativas técnicas e todas as perguntas em português do Brasil; destaque a opção recomendada quando sustentada por evidência.

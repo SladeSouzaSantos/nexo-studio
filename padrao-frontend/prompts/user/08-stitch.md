@@ -1,0 +1,1 @@
+Converta [exportação e tela] para [stack e destino]. Preserve [características]. Dados reais [fontes e limites]. Reutilize [componentes]. Liste ativos de origem incerta e alterações de acessibilidade.

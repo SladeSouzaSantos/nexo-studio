@@ -1,0 +1,74 @@
+/* Base web. Importar uma única vez. */
+:root {
+  color-scheme: light;
+  --ds-background: #F8FAFC;
+  --ds-surface: #FFFFFF;
+  --ds-foreground: #0F172A;
+  --ds-muted: #475569;
+  --ds-border: #CBD5E1;
+  --ds-control-border: #64748B;
+  --ds-primary: #334155;
+  --ds-primary-hover: #1E293B;
+  --ds-primary-foreground: #FFFFFF;
+  --ds-focus-ring: #334155;
+  --ds-success: #166534;
+  --ds-error: #B91C1C;
+  --ds-warning: #92400E;
+  --ds-info: #1D4ED8;
+  --ds-font-sans: Geist, system-ui, sans-serif;
+  --ds-font-mono: "Geist Mono", ui-monospace, monospace;
+  --ds-leading-body: 1.5;
+  --ds-leading-title: 1.25;
+  --ds-duration-fast: 120ms;
+  --ds-duration-normal: 180ms;
+  --ds-ease: cubic-bezier(.2, 0, 0, 1);
+  --ds-shadow-overlay: 0 12px 32px rgb(15 23 42 / .14);
+  --ds-radius-pill: 9999px;
+  --ds-text-12: 0.75rem;
+  --ds-text-14: 0.875rem;
+  --ds-text-16: 1rem;
+  --ds-text-18: 1.125rem;
+  --ds-text-20: 1.25rem;
+  --ds-text-24: 1.5rem;
+  --ds-text-32: 2rem;
+  --ds-text-40: 2.5rem;
+  --ds-space-4: 0.25rem;
+  --ds-space-8: 0.5rem;
+  --ds-space-12: 0.75rem;
+  --ds-space-16: 1rem;
+  --ds-space-24: 1.5rem;
+  --ds-space-32: 2rem;
+  --ds-space-48: 3rem;
+  --ds-space-64: 4rem;
+  --ds-radius-4: 0.25rem;
+  --ds-radius-8: 0.5rem;
+  --ds-radius-12: 0.75rem;
+  --ds-radius-16: 1rem;
+  --ds-weight-400: 400;
+  --ds-weight-500: 500;
+  --ds-weight-600: 600;
+  --ds-weight-700: 700;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ds-background: #0F172A;
+  --ds-surface: #1E293B;
+  --ds-foreground: #F8FAFC;
+  --ds-muted: #CBD5E1;
+  --ds-border: #334155;
+  --ds-control-border: #94A3B8;
+  --ds-primary: #CBD5E1;
+  --ds-primary-hover: #E2E8F0;
+  --ds-primary-foreground: #0F172A;
+  --ds-focus-ring: #CBD5E1;
+  --ds-success: #86EFAC;
+  --ds-error: #FCA5A5;
+  --ds-warning: #FCD34D;
+  --ds-info: #93C5FD;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-fast: 0ms;
+    --ds-duration-normal: 0ms;
+  }
+}

@@ -1,0 +1,1 @@
+Projete [tela e intenção] com [copy e estados]. Referências [materiais e o que aproveitar]. Em [larguras ou dispositivos], detalhe a posição relativa da ação principal, a leitura e a recuperação de erro. Preserve [decisões aprovadas].

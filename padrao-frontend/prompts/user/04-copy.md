@@ -1,0 +1,1 @@
+Escreva a abertura de [superfície] para [público]. A dúvida principal é [objeção]. O produto permite [fatos]. Provas [fontes]. Destino real [ação]. Tom [voz]. Evite [termos]. Indique o que pode ser publicado.
