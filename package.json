@@ -11,7 +11,8 @@
     "build": "next build",
     "preview": "next start",
     "qa:base": "node padrao-frontend/qa/verificar.mjs",
-    "qa:contexto": "node padrao-frontend/qa/verificar-contexto.mjs"
+    "qa:contexto": "node padrao-frontend/qa/verificar-contexto.mjs",
+    "qa:contexto:repoctx": "node padrao-frontend/qa/verificar-contexto-repoctx.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",
