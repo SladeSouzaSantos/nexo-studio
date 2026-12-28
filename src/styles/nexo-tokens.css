@@ -1,0 +1,260 @@
+/* ==========================================================================
+   Nexo Studio · Fonte única de verdade dos tokens (Etapa 06/11 · DEC-01)
+   Preserva padrao-frontend/design/tokens.css intacto e especializa o produto.
+   Camadas: 1) Primitivos (--nexo-raw-*)  2) Semânticos (--ds-* / --nexo-*)
+            3) Componentes (--nexo-comp-*)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* 1. PRIMITIVOS — Neutros (Slate) */
+  --nexo-raw-white: #FFFFFF;
+  --nexo-raw-slate-50: #F8FAFC;
+  --nexo-raw-slate-100: #F1F5F9;
+  --nexo-raw-slate-200: #E2E8F0;
+  --nexo-raw-slate-300: #CBD5E1;
+  --nexo-raw-slate-400: #8B9BB4;
+  --nexo-raw-slate-500: #64748B;
+  --nexo-raw-slate-600: #475569;
+  --nexo-raw-slate-700: #2B3954;
+  --nexo-raw-slate-800: #1B2640;
+  --nexo-raw-slate-850: #131C31;
+  --nexo-raw-slate-900: #0F172A;
+  --nexo-raw-slate-950: #0B1120;
+
+  /* 1. PRIMITIVOS — Marca Azul-Violeta (Indigo Técnico) */
+  --nexo-raw-indigo-50: #EEF2FF;
+  --nexo-raw-indigo-200: #C7D2FE;
+  --nexo-raw-indigo-300: #A5B4FC;
+  --nexo-raw-indigo-400: #818CF8;
+  --nexo-raw-indigo-700: #4338CA;
+  --nexo-raw-indigo-800: #3730A3;
+  --nexo-raw-indigo-900: #312E81;
+  --nexo-raw-indigo-950: #231F4D;
+
+  /* 1. PRIMITIVOS — Semânticos */
+  --nexo-raw-green-50: #F0FDF4;
+  --nexo-raw-green-300: #86EFAC;
+  --nexo-raw-green-800: #166534;
+  --nexo-raw-green-950: #0F291E;
+
+  --nexo-raw-red-50: #FEF2F2;
+  --nexo-raw-red-300: #FCA5A5;
+  --nexo-raw-red-700: #B91C1C;
+  --nexo-raw-red-950: #33151A;
+
+  --nexo-raw-amber-50: #FFFBEB;
+  --nexo-raw-amber-300: #FCD34D;
+  --nexo-raw-amber-800: #92400E;
+  --nexo-raw-amber-950: #31230E;
+
+  --nexo-raw-blue-50: #EFF6FF;
+  --nexo-raw-blue-300: #93C5FD;
+  --nexo-raw-blue-700: #1D4ED8;
+  --nexo-raw-blue-950: #122645;
+
+  /* 2. SEMÂNTICOS — Cores (Tema Claro) */
+  --ds-background: var(--nexo-raw-slate-50);
+  --ds-surface: var(--nexo-raw-white);
+  --ds-foreground: var(--nexo-raw-slate-900);
+  --ds-muted: var(--nexo-raw-slate-600);
+  --ds-border: var(--nexo-raw-slate-300);
+  --ds-control-border: var(--nexo-raw-slate-500);
+  --ds-primary: var(--nexo-raw-indigo-700);
+  --ds-primary-hover: var(--nexo-raw-indigo-800);
+  --ds-primary-foreground: var(--nexo-raw-white);
+  --ds-focus-ring: var(--nexo-raw-indigo-700);
+  --ds-success: var(--nexo-raw-green-800);
+  --ds-error: var(--nexo-raw-red-700);
+  --ds-warning: var(--nexo-raw-amber-800);
+  --ds-info: var(--nexo-raw-blue-700);
+
+  /* Extensões semânticas Nexo Studio (Tema Claro) */
+  --nexo-surface-subtle: var(--nexo-raw-slate-100);
+  --nexo-surface-brand-tint: var(--nexo-raw-indigo-50);
+  --nexo-primary-active: var(--nexo-raw-indigo-900);
+  --nexo-brand-text: var(--nexo-raw-indigo-700);
+  --nexo-selected-border: var(--nexo-raw-indigo-700);
+  --nexo-success-bg: var(--nexo-raw-green-50);
+  --nexo-error-bg: var(--nexo-raw-red-50);
+  --nexo-warning-bg: var(--nexo-raw-amber-50);
+  --nexo-info-bg: var(--nexo-raw-blue-50);
+  --nexo-disabled-bg: var(--nexo-raw-slate-200);
+  --nexo-disabled-fg: var(--nexo-raw-slate-600);
+  --nexo-disabled-border: var(--nexo-raw-slate-500);
+
+  /* 2. SEMÂNTICOS — Tipografia */
+  --ds-font-sans: var(--font-geist, Geist), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ds-font-mono: var(--font-geist-mono, "Geist Mono"), ui-monospace, SFMono-Regular, Consolas, monospace;
+  --ds-leading-body: 1.6;
+  --ds-leading-title: 1.2;
+  --nexo-leading-display: 1.12;
+  --nexo-tracking-display: -0.03em;
+  --nexo-tracking-heading: -0.02em;
+  --nexo-tracking-eyebrow: 0.08em;
+
+  --ds-text-12: 0.75rem;
+  --ds-text-14: 0.875rem;
+  --ds-text-16: 1rem;
+  --ds-text-18: 1.125rem;
+  --ds-text-20: 1.25rem;
+  --ds-text-24: 1.5rem;
+  --ds-text-32: 2rem;
+  --ds-text-40: 2.5rem;
+  --nexo-text-display: clamp(2rem, 4.2vw, 3.25rem);
+  --nexo-text-section: clamp(1.5rem, 2.8vw, 2.25rem);
+
+  --ds-weight-400: 400;
+  --ds-weight-500: 500;
+  --ds-weight-600: 600;
+  --ds-weight-700: 700;
+
+  /* 2. SEMÂNTICOS — Espaçamento, Dimensões, Raios e Elevação */
+  --ds-space-4: 0.25rem;
+  --ds-space-8: 0.5rem;
+  --ds-space-12: 0.75rem;
+  --ds-space-16: 1rem;
+  --ds-space-24: 1.5rem;
+  --ds-space-32: 2rem;
+  --ds-space-48: 3rem;
+  --ds-space-64: 4rem;
+  --nexo-space-96: 6rem;
+  --nexo-space-128: 8rem;
+
+  --nexo-container-max: 75rem;
+  --nexo-prose-max: 62ch;
+  --nexo-header-height: 4rem;
+  --nexo-scroll-offset: 5.5rem;
+  --nexo-target-min: 2.75rem;
+  --nexo-target-faq: 3rem;
+
+  --ds-radius-4: 0.25rem;
+  --ds-radius-8: 0.5rem;
+  --ds-radius-12: 0.75rem;
+  --ds-radius-16: 1rem;
+  --ds-radius-pill: 9999px;
+
+  --ds-shadow-overlay: 0 12px 32px rgb(15 23 42 / 0.12);
+  --nexo-shadow-subtle: 0 1px 2px rgb(15 23 42 / 0.06);
+
+  /* 2. SEMÂNTICOS — Movimento */
+  --ds-duration-fast: 120ms;
+  --ds-duration-normal: 180ms;
+  --ds-ease: cubic-bezier(0.2, 0, 0, 1);
+  --nexo-scroll-behavior: smooth;
+
+  /* 3. COMPONENTES — Tokens específicos */
+  --nexo-comp-focus-width: 3px;
+  --nexo-comp-focus-offset: 3px;
+  --nexo-comp-alert-stripe: 4px;
+  --nexo-comp-header-bg: var(--ds-surface);
+  --nexo-comp-header-border: var(--ds-border);
+  --nexo-comp-input-bg: var(--ds-surface);
+  --nexo-comp-input-border: var(--ds-control-border);
+  --nexo-comp-input-radius: var(--ds-radius-8);
+  --nexo-comp-button-radius: var(--ds-radius-8);
+  --nexo-comp-panel-bg: var(--ds-surface);
+  --nexo-comp-panel-border: var(--ds-border);
+  --nexo-comp-panel-radius: var(--ds-radius-16);
+  --nexo-comp-summary-bg: var(--nexo-surface-subtle);
+  --nexo-comp-badge-bg: var(--nexo-surface-brand-tint);
+  --nexo-comp-badge-fg: var(--nexo-brand-text);
+  --nexo-comp-badge-border: var(--nexo-selected-border);
+}
+
+/* Tema Escuro */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ds-background: var(--nexo-raw-slate-950);
+  --ds-surface: var(--nexo-raw-slate-850);
+  --ds-foreground: var(--nexo-raw-slate-50);
+  --ds-muted: var(--nexo-raw-slate-300);
+  --ds-border: var(--nexo-raw-slate-700);
+  --ds-control-border: var(--nexo-raw-slate-400);
+  --ds-primary: var(--nexo-raw-indigo-300);
+  --ds-primary-hover: var(--nexo-raw-indigo-200);
+  --ds-primary-foreground: var(--nexo-raw-slate-950);
+  --ds-focus-ring: var(--nexo-raw-indigo-300);
+  --ds-success: var(--nexo-raw-green-300);
+  --ds-error: var(--nexo-raw-red-300);
+  --ds-warning: var(--nexo-raw-amber-300);
+  --ds-info: var(--nexo-raw-blue-300);
+
+  --nexo-surface-subtle: var(--nexo-raw-slate-800);
+  --nexo-surface-brand-tint: var(--nexo-raw-indigo-950);
+  --nexo-primary-active: var(--nexo-raw-indigo-400);
+  --nexo-brand-text: var(--nexo-raw-indigo-300);
+  --nexo-selected-border: var(--nexo-raw-indigo-400);
+  --nexo-success-bg: var(--nexo-raw-green-950);
+  --nexo-error-bg: var(--nexo-raw-red-950);
+  --nexo-warning-bg: var(--nexo-raw-amber-950);
+  --nexo-info-bg: var(--nexo-raw-blue-950);
+  --nexo-disabled-bg: #1E293B;
+  --nexo-disabled-fg: var(--nexo-raw-slate-300);
+  --nexo-disabled-border: var(--nexo-raw-slate-400);
+
+  --ds-shadow-overlay: 0 14px 36px rgb(2 6 23 / 0.55);
+  --nexo-shadow-subtle: 0 1px 2px rgb(2 6 23 / 0.35);
+}
+
+/* Movimento Reduzido */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-duration-fast: 0ms;
+    --ds-duration-normal: 0ms;
+    --nexo-scroll-behavior: auto;
+  }
+}
+
+/* Preferência de Maior Contraste */
+@media (prefers-contrast: more) {
+  :root {
+    --ds-border: #64748B;
+    --ds-control-border: #0F172A;
+    --ds-muted: #1E293B;
+    --nexo-comp-focus-width: 4px;
+  }
+  html[data-theme="dark"] {
+    --ds-border: #94A3B8;
+    --ds-control-border: #F8FAFC;
+    --ds-muted: #F1F5F9;
+    --nexo-comp-focus-width: 4px;
+  }
+}
+
+/* Alto Contraste do Sistema (Windows High Contrast / forced-colors) */
+@media (forced-colors: active) {
+  :root,
+  html[data-theme="dark"] {
+    --ds-background: Canvas;
+    --ds-surface: Canvas;
+    --ds-foreground: CanvasText;
+    --ds-muted: CanvasText;
+    --ds-border: ButtonBorder;
+    --ds-control-border: ButtonBorder;
+    --ds-primary: Highlight;
+    --ds-primary-hover: Highlight;
+    --nexo-primary-active: Highlight;
+    --ds-primary-foreground: HighlightText;
+    --ds-focus-ring: Highlight;
+    --ds-success: CanvasText;
+    --ds-error: CanvasText;
+    --ds-warning: CanvasText;
+    --ds-info: LinkText;
+    --nexo-surface-subtle: Canvas;
+    --nexo-surface-brand-tint: Canvas;
+    --nexo-brand-text: LinkText;
+    --nexo-selected-border: Highlight;
+    --nexo-success-bg: Canvas;
+    --nexo-error-bg: Canvas;
+    --nexo-warning-bg: Canvas;
+    --nexo-info-bg: Canvas;
+    --nexo-disabled-bg: Canvas;
+    --nexo-disabled-fg: GrayText;
+    --nexo-disabled-border: GrayText;
+    --ds-shadow-overlay: none;
+    --nexo-shadow-subtle: none;
+  }
+}

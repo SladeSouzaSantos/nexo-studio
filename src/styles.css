@@ -1,111 +1,88 @@
 @import "tailwindcss" source("./");
-/* Base web. Importar uma única vez. */
-:root {
-  color-scheme: light;
-  --ds-background: #F8FAFC;
-  --ds-surface: #FFFFFF;
-  --ds-foreground: #0F172A;
-  --ds-muted: #475569;
-  --ds-border: #CBD5E1;
-  --ds-control-border: #64748B;
-  --ds-primary: #334155;
-  --ds-primary-hover: #1E293B;
-  --ds-primary-foreground: #FFFFFF;
-  --ds-focus-ring: #334155;
-  --ds-success: #166534;
-  --ds-error: #B91C1C;
-  --ds-warning: #92400E;
-  --ds-info: #1D4ED8;
-  --ds-font-sans: Geist, system-ui, sans-serif;
-  --ds-font-mono: "Geist Mono", ui-monospace, monospace;
-  --ds-leading-body: 1.5;
-  --ds-leading-title: 1.25;
-  --ds-duration-fast: 120ms;
-  --ds-duration-normal: 180ms;
-  --ds-ease: cubic-bezier(.2, 0, 0, 1);
-  --ds-shadow-overlay: 0 12px 32px rgb(15 23 42 / .14);
-  --ds-radius-pill: 9999px;
-  --ds-text-12: 0.75rem;
-  --ds-text-14: 0.875rem;
-  --ds-text-16: 1rem;
-  --ds-text-18: 1.125rem;
-  --ds-text-20: 1.25rem;
-  --ds-text-24: 1.5rem;
-  --ds-text-32: 2rem;
-  --ds-text-40: 2.5rem;
-  --ds-space-4: 0.25rem;
-  --ds-space-8: 0.5rem;
-  --ds-space-12: 0.75rem;
-  --ds-space-16: 1rem;
-  --ds-space-24: 1.5rem;
-  --ds-space-32: 2rem;
-  --ds-space-48: 3rem;
-  --ds-space-64: 4rem;
-  --ds-radius-4: 0.25rem;
-  --ds-radius-8: 0.5rem;
-  --ds-radius-12: 0.75rem;
-  --ds-radius-16: 1rem;
-  --ds-weight-400: 400;
-  --ds-weight-500: 500;
-  --ds-weight-600: 600;
-  --ds-weight-700: 700;
-}
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --ds-background: #0F172A;
-  --ds-surface: #1E293B;
-  --ds-foreground: #F8FAFC;
-  --ds-muted: #CBD5E1;
-  --ds-border: #334155;
-  --ds-control-border: #94A3B8;
-  --ds-primary: #CBD5E1;
-  --ds-primary-hover: #E2E8F0;
-  --ds-primary-foreground: #0F172A;
-  --ds-focus-ring: #CBD5E1;
-  --ds-success: #86EFAC;
-  --ds-error: #FCA5A5;
-  --ds-warning: #FCD34D;
-  --ds-info: #93C5FD;
-}
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --ds-duration-fast: 0ms;
-    --ds-duration-normal: 0ms;
-  }
-}
-/* Ponte opcional. Revisar os nomes existentes antes de importar. */
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@import "./styles/nexo-tokens.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
   --color-background: var(--ds-background);
   --color-surface: var(--ds-surface);
+  --color-surface-subtle: var(--nexo-surface-subtle);
+  --color-brand-tint: var(--nexo-surface-brand-tint);
   --color-foreground: var(--ds-foreground);
   --color-muted: var(--ds-muted);
   --color-border: var(--ds-border);
   --color-control-border: var(--ds-control-border);
   --color-primary: var(--ds-primary);
   --color-primary-hover: var(--ds-primary-hover);
+  --color-primary-active: var(--nexo-primary-active);
   --color-primary-foreground: var(--ds-primary-foreground);
+  --color-brand-text: var(--nexo-brand-text);
+  --color-selected-border: var(--nexo-selected-border);
   --color-focus-ring: var(--ds-focus-ring);
   --color-success: var(--ds-success);
+  --color-success-bg: var(--nexo-success-bg);
   --color-error: var(--ds-error);
+  --color-error-bg: var(--nexo-error-bg);
   --color-warning: var(--ds-warning);
+  --color-warning-bg: var(--nexo-warning-bg);
   --color-info: var(--ds-info);
+  --color-info-bg: var(--nexo-info-bg);
+  --color-disabled-bg: var(--nexo-disabled-bg);
+  --color-disabled-fg: var(--nexo-disabled-fg);
+  --color-disabled-border: var(--nexo-disabled-border);
   --font-sans: var(--ds-font-sans);
   --font-mono: var(--ds-font-mono);
-  --radius-control: var(--ds-radius-8);
-  --radius-panel: var(--ds-radius-16);
+  --radius-control: var(--nexo-comp-input-radius);
+  --radius-panel: var(--nexo-comp-panel-radius);
   --shadow-overlay: var(--ds-shadow-overlay);
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--ds-background); color: var(--ds-foreground); font: 1rem/1.6 var(--ds-font-sans); }
-.ph-main { width: min(100%, 68rem); padding: 10vh clamp(1.25rem, 6vw, 5rem); margin-inline: auto; overflow-wrap: anywhere; }
-.ph-line { height: .375rem; width: 3.5rem; background: #6444da; margin-bottom: 2rem; }
-.ph-kicker { color: var(--ds-muted); font: 600 .85rem/1.5 var(--ds-font-mono); }
-.ph-title { margin: .8rem 0 1.5rem; font-size: clamp(2.3rem, 8vw, 5rem); font-weight: 700; letter-spacing: -.055em; line-height: 1.05; }
-.ph-lead { max-width: 55ch; font-size: 1.15rem; color: var(--ds-muted); }
-.ph-main details { margin-top: 2.5rem; padding: .5rem 1rem; border: 1px solid var(--ds-control-border); border-radius: var(--ds-radius-12); background: var(--ds-surface); }
-.ph-main summary { padding: .7rem 0; min-height: 48px; cursor: pointer; font-weight: 600; }
-.ph-main summary:focus-visible { outline: 3px solid var(--ds-focus-ring); outline-offset: 3px; }
-.ph-main ol { padding-left: 1.5rem; }
-.ph-main li { margin-block: .6rem; }
+@layer base {
+  html {
+    scroll-behavior: var(--nexo-scroll-behavior);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--ds-background);
+    color: var(--ds-foreground);
+    font-family: var(--ds-font-sans);
+    font-size: var(--ds-text-16);
+    line-height: var(--ds-leading-body);
+    overflow-wrap: anywhere;
+  }
+
+  :focus-visible {
+    outline: var(--nexo-comp-focus-width) solid var(--ds-focus-ring);
+    outline-offset: var(--nexo-comp-focus-offset);
+  }
+
+  [id] {
+    scroll-margin-top: var(--nexo-scroll-offset);
+  }
+}
+
+.nexo-skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -8rem;
+  z-index: 50;
+  border: 2px solid var(--ds-focus-ring);
+  border-radius: var(--nexo-comp-button-radius);
+  background-color: var(--ds-surface);
+  color: var(--ds-foreground);
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--ds-shadow-overlay);
+}
+
+.nexo-skip-link:focus-visible {
+  top: 1rem;
+}
+
+@media (forced-colors: active) {
+  .nexo-forced-border {
+    border: 1px solid ButtonBorder;
+  }
+}
