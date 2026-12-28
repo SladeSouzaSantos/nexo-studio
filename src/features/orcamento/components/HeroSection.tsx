@@ -1,4 +1,5 @@
 import { hero, services } from '@/content/nexo-catalog';
+import { quoteCopy } from '@/content/nexo-quote-copy';
 
 export function HeroSection() {
   return (
@@ -8,12 +9,16 @@ export function HeroSection() {
           <p className="nexo-eyebrow">{hero.eyebrow}</p>
           <h1 id="titulo-abertura">{hero.title}</h1>
           <p className="nexo-hero-description">{hero.description}</p>
-          <a className="nexo-primary-link nexo-forced-border" href="#servicos">
-            {hero.action}
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
-              <path d="M12 5v14m-6-6 6 6 6-6" />
-            </svg>
-          </a>
+          <div className="nexo-hero-actions">
+            <a className="nexo-primary-link nexo-forced-border" href="#servicos">
+              {hero.action}
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+                <path d="M12 5v14m-6-6 6 6 6-6" />
+              </svg>
+            </a>
+            <a className="nexo-secondary-action nexo-transition" href="#orcamento">{quoteCopy.title}</a>
+          </div>
+          <p className="nexo-hero-note">{hero.note}</p>
         </div>
 
         <div className="nexo-hero-art" aria-hidden="true">

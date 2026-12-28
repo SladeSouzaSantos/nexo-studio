@@ -1,5 +1,6 @@
 import { services } from '@/content/nexo-catalog';
 import { SectionHeader } from '@/shared/ui/SectionHeader';
+import { SelectServiceButton } from './ServicesAndBudgetFlow';
 
 export function ServiceMatrix() {
   return (
@@ -17,6 +18,7 @@ export function ServiceMatrix() {
                 <dt>O que costuma compor a entrega</dt>
                 <dd>{delivery}</dd>
               </dl>
+              <SelectServiceButton service={title} />
             </li>
           ))}
         </ul>

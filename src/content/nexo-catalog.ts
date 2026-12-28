@@ -1,35 +1,38 @@
+import { offeredServices } from './nexo-service-options';
+
 export const hero = {
   eyebrow: 'Nexo Studio · Projeto demonstrativo de design e desenvolvimento web',
   title: 'Sites e sistemas web para apresentar seu negócio e organizar sua operação.',
-  description: 'Projetamos sites institucionais, landing pages, sistemas web e interfaces de UI/UX Design com foco em leitura confortável, acesso por qualquer dispositivo e manutenção simples. Este site é uma demonstração experimental da Nexo Studio.',
+  description: 'Projetamos sites institucionais, landing pages, sistemas web e interfaces de UI/UX Design com foco em leitura confortável, acesso por qualquer dispositivo e manutenção simples. Este site é uma demonstração experimental da Nexo Studio: explore a proposta e monte o resumo do seu pedido de orçamento em poucos passos.',
   action: 'Conheça nossas soluções',
+  note: 'Demonstração experimental sem cadastro nem envio automático: você organiza o escopo nesta página e copia o resumo pronto para compartilhar onde preferir.',
 };
 
 export const services = {
   label: 'Soluções',
   title: 'Encontre a solução para seu projeto',
-  description: 'Cada frente resolve uma necessidade específica — da primeira presença profissional na web à criação de fluxos internos mais organizados.',
+  description: 'Cada frente resolve uma necessidade específica — da primeira presença profissional na web à criação de fluxos internos mais organizados. Selecione uma opção para preencher automaticamente o tipo de serviço no formulário de orçamento.',
   items: [
     {
-      title: 'Sites institucionais',
+      title: offeredServices.institutional,
       description: 'Apresente sua marca, seus serviços e a forma como você trabalha com uma estrutura clara, rápida e fácil de navegar.',
       audience: 'Empresas, escritórios e profissionais autônomos que precisam de uma base confiável para apresentar sua oferta em computadores, tablets e celulares.',
       delivery: 'Arquitetura de informações objetiva, páginas responsivas, metadados estruturados para buscadores e navegação acessível por teclado e leitor de tela.',
     },
     {
-      title: 'Landing pages',
+      title: offeredServices.landing,
       description: 'Concentre a atenção em uma oferta, serviço ou lançamento específico com leitura direta e próximo passo bem definido.',
       audience: 'Campanhas, validação de novos serviços ou apresentação focada de uma proposta única sem distrações desnecessárias.',
       delivery: 'Hierarquia visual orientada à decisão, seções objetivas para responder dúvidas frequentes, carregamento enxuto e foco na ação principal.',
     },
     {
-      title: 'Sistemas web',
+      title: offeredServices.systems,
       description: 'Organize rotinas, cadastros, consultas e fluxos de trabalho em interfaces web previsíveis e fáceis de operar no dia a dia.',
       audience: 'Negócios que precisam sair de planilhas dispersas ou modernizar painéis e ferramentas internas acessadas pelo navegador.',
       delivery: 'Mapeamento de fluxos e estados de erro, telas desenhadas para reduzir retrabalho, componentes reutilizáveis e validações claras.',
     },
     {
-      title: 'UI/UX Design',
+      title: offeredServices.design,
       description: 'Estruture jornadas, wireframes e sistemas visuais antes do código para reduzir retrabalho e deixar a experiência mais intuitiva.',
       audience: 'Projetos em início de definição ou produtos já existentes que precisam melhorar usabilidade, consistência visual e acessibilidade.',
       delivery: 'Refinamento de fluxos, organização de hierarquia, definição de componentes reutilizáveis e revisão de clareza das interfaces.',
@@ -124,7 +127,6 @@ export const portfolio = {
 export const faq = {
   title: 'Perguntas frequentes',
   description: 'Respostas diretas sobre como funciona este site, a montagem do pedido de orçamento e a organização de um projeto digital.',
-  availability: 'As respostas sobre orçamento descrevem uma funcionalidade prevista para uma próxima etapa desta demonstração.',
   items: [
     {
       title: 'O formulário envia meu pedido de orçamento automaticamente?',

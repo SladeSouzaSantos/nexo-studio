@@ -33,7 +33,8 @@ export function SiteFooter() {
 
         <p className="border-t border-border pt-6 text-sm text-muted">
           Projeto experimental e demonstrativo. Os exemplos de portfólio são
-          fictícios. Esta página não utiliza cookies de rastreamento.
+          fictícios. Esta página não utiliza cookies de rastreamento, não realiza envio automático de
+          formulários e mantém os dados preenchidos apenas na sessão atual da página.
         </p>
       </div>
     </footer>

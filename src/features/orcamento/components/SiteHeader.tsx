@@ -1,6 +1,7 @@
 import { SHELL_NAV_DESTINATIONS } from '@/content/nexo-messages';
 import { ThemeToggle } from '@/shared/ui/ThemeToggle';
 import { MobileMenu } from './MobileMenu';
+import { StickySiteHeader } from './StickySiteHeader';
 
 export function SiteHeader() {
   return (
@@ -8,7 +9,7 @@ export function SiteHeader() {
       <a href="#conteudo-principal" className="nexo-skip-link">
         Pular para o conteúdo principal
       </a>
-      <header className="nexo-site-header">
+      <StickySiteHeader>
         <div className="nexo-container nexo-header-row">
           <a
             href="#conteudo-principal"
@@ -42,7 +43,7 @@ export function SiteHeader() {
           <ThemeToggle />
           <MobileMenu items={SHELL_NAV_DESTINATIONS} />
         </div>
-      </header>
+      </StickySiteHeader>
     </>
   );
 }

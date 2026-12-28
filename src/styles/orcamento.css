@@ -1,0 +1,207 @@
+.nexo-quote-grid {
+  display: grid;
+  gap: var(--ds-space-24);
+  align-items: start;
+  margin-block-start: var(--ds-space-32);
+}
+
+.nexo-quote-form,
+.nexo-summary-panel {
+  display: grid;
+  gap: var(--ds-space-16);
+  min-inline-size: 0;
+  padding: clamp(var(--ds-space-16), 3vw, var(--ds-space-32));
+  border: 1px solid var(--nexo-comp-panel-border);
+  border-radius: var(--nexo-comp-panel-radius);
+  background: var(--nexo-comp-panel-bg);
+}
+
+.nexo-quote-fields,
+.nexo-quote-field {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.nexo-quote-fields {
+  gap: var(--ds-space-24);
+}
+
+.nexo-quote-field {
+  gap: var(--ds-space-4);
+}
+
+.nexo-quote-field label,
+.nexo-status-title {
+  font-weight: var(--ds-weight-600);
+}
+
+.nexo-field-hint {
+  color: var(--ds-muted);
+  font-size: var(--ds-text-14);
+}
+
+.nexo-quote-field :is(input, select, textarea) {
+  inline-size: 100%;
+  min-block-size: var(--nexo-target-min);
+  margin-block-start: var(--ds-space-4);
+  scroll-margin-block-start: var(--ds-space-16);
+  padding: var(--ds-space-8) var(--ds-space-12);
+  border: 1px solid var(--nexo-comp-input-border);
+  border-radius: var(--nexo-comp-input-radius);
+  background: var(--nexo-comp-input-bg);
+  color: var(--ds-foreground);
+}
+
+.nexo-quote-field textarea {
+  resize: vertical;
+}
+
+.nexo-quote-field [aria-invalid="true"] {
+  border-color: var(--ds-error);
+  box-shadow: inset 0 0 0 1px var(--ds-error);
+}
+
+.nexo-field-error {
+  color: var(--ds-error);
+  font-size: var(--ds-text-14);
+  font-weight: var(--ds-weight-600);
+}
+
+.nexo-status {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--ds-space-8);
+  padding: var(--ds-space-12) var(--ds-space-16);
+  border-inline-start: var(--nexo-comp-alert-stripe) solid var(--nexo-notice-color);
+  border-radius: var(--ds-radius-4);
+  background: var(--nexo-notice-background);
+}
+
+.nexo-status[data-tone="info"] {
+  --nexo-notice-color: var(--ds-info);
+  --nexo-notice-background: var(--nexo-info-bg);
+}
+
+.nexo-status[data-tone="warning"] {
+  --nexo-notice-color: var(--ds-warning);
+  --nexo-notice-background: var(--nexo-warning-bg);
+}
+
+.nexo-status[data-tone="error"] {
+  --nexo-notice-color: var(--ds-error);
+  --nexo-notice-background: var(--nexo-error-bg);
+}
+
+.nexo-status[data-tone="success"] {
+  --nexo-notice-color: var(--ds-success);
+  --nexo-notice-background: var(--nexo-success-bg);
+}
+
+.nexo-status svg {
+  margin-block-start: var(--ds-space-4);
+  color: var(--nexo-notice-color);
+}
+
+.nexo-status .nexo-status-title,
+.nexo-error-summary h3 {
+  color: var(--nexo-notice-color);
+}
+
+.nexo-error-summary {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.nexo-error-summary ul {
+  display: grid;
+  gap: var(--ds-space-4);
+  padding-inline-start: var(--ds-space-16);
+  list-style: disc;
+}
+
+.nexo-error-summary a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--nexo-target-min);
+  color: var(--nexo-notice-color);
+  font-weight: var(--ds-weight-600);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.nexo-summary-placeholder,
+.nexo-summary-text {
+  min-inline-size: 0;
+  padding: var(--ds-space-12) var(--ds-space-16);
+  border-radius: var(--ds-radius-8);
+  background: var(--nexo-comp-summary-bg);
+}
+
+.nexo-summary-placeholder p + p {
+  margin-block-start: var(--ds-space-4);
+  color: var(--ds-muted);
+}
+
+.nexo-summary-text {
+  font: inherit;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.nexo-quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-8) var(--ds-space-12);
+}
+
+.nexo-quote-actions .nexo-primary-link {
+  justify-content: center;
+  margin-block-start: 0;
+  text-align: center;
+  cursor: pointer;
+}
+
+.nexo-quote-actions [aria-disabled="true"] {
+  border: 1px solid var(--nexo-disabled-border);
+  background: var(--nexo-disabled-bg);
+  color: var(--nexo-disabled-fg);
+  cursor: default;
+}
+
+@media (max-width: 29.99rem) {
+  .nexo-quote-actions > button,
+  .nexo-hero-actions > a {
+    inline-size: 100%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .nexo-quote-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--ds-space-32);
+  }
+}
+
+@media (min-width: 80rem) and (min-height: 760px) {
+  .nexo-summary-panel[data-sticky] {
+    position: sticky;
+    inset-block-start: var(--nexo-scroll-offset);
+  }
+}
+
+@media (forced-colors: active) {
+  .nexo-status,
+  .nexo-summary-placeholder,
+  .nexo-summary-text {
+    border: 1px solid ButtonBorder;
+  }
+
+  .nexo-status {
+    border-inline-start-width: var(--nexo-comp-alert-stripe);
+  }
+
+  .nexo-quote-field [aria-invalid="true"],
+  .nexo-service-select[aria-pressed="true"] {
+    border: 2px solid Highlight;
+  }
+}

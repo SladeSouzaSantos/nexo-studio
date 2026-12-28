@@ -20,10 +20,11 @@ export const SHELL_NAV_DESTINATIONS: readonly NavDestination[] = [
   { label: 'Como trabalhamos', href: '#metodologia' },
   { label: 'Portfólio', href: '#portfolio' },
   { label: 'Perguntas frequentes', href: '#faq' },
+  { label: 'Orçamento', href: '#orcamento' },
 ];
 
 export const SITE_SEO_METADATA = {
   title: 'Nexo Studio | Sites, sistemas web e UI/UX Design sob medida',
   description:
-    'Conheça as soluções da Nexo Studio em sites institucionais, landing pages, sistemas web e UI/UX Design.',
+    'Conheça as soluções da Nexo Studio em sites institucionais, landing pages, sistemas web e UI/UX Design. Organize seu projeto e copie o resumo do orçamento.',
 } as const;

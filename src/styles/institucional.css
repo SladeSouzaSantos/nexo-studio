@@ -153,6 +153,47 @@
   flex-shrink: 0;
 }
 
+.nexo-secondary-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--nexo-target-min);
+  max-inline-size: 100%;
+  padding: var(--ds-space-8) var(--ds-space-16);
+  border: 1px solid var(--ds-control-border);
+  border-radius: var(--nexo-comp-button-radius);
+  background: var(--ds-surface);
+  color: var(--ds-foreground);
+  font-weight: var(--ds-weight-600);
+  text-align: center;
+  cursor: pointer;
+}
+
+.nexo-secondary-action:hover,
+.nexo-secondary-action[aria-pressed="true"] {
+  border-color: var(--nexo-selected-border);
+  background: var(--nexo-surface-brand-tint);
+  color: var(--nexo-brand-text);
+}
+
+.nexo-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-12);
+  margin-block-start: var(--ds-space-32);
+}
+
+.nexo-hero-actions .nexo-primary-link {
+  margin-block-start: 0;
+}
+
+.nexo-hero-note {
+  max-inline-size: var(--nexo-prose-max);
+  margin-block-start: var(--ds-space-12);
+  color: var(--ds-muted);
+  font-size: var(--ds-text-14);
+}
+
 .nexo-hero-art {
   display: grid;
   align-items: center;
@@ -222,8 +263,23 @@
 }
 
 .nexo-service-matrix li {
+  display: flex;
+  flex-direction: column;
   padding: clamp(var(--ds-space-16), 3vw, var(--ds-space-32));
   background: var(--ds-surface);
+}
+
+.nexo-service-matrix li:has([aria-pressed="true"]) {
+  box-shadow: inset 3px 0 var(--nexo-selected-border);
+}
+
+.nexo-service-matrix dl {
+  flex: 1;
+}
+
+.nexo-service-select {
+  align-self: start;
+  margin-block-start: var(--ds-space-24);
 }
 
 .nexo-service-matrix h3 + p {
@@ -303,8 +359,7 @@
   font: var(--ds-weight-600) var(--ds-text-14) / 1 var(--ds-font-mono);
 }
 
-.nexo-portfolio-notice,
-.nexo-faq-note {
+.nexo-portfolio-notice {
   max-inline-size: var(--nexo-prose-max);
   margin-block-start: var(--ds-space-16);
   padding-inline-start: var(--ds-space-12);
@@ -506,7 +561,7 @@
 }
 
 @media (min-width: 64rem) and (min-height: 44rem) {
-  .nexo-site-header {
+  .nexo-site-header[data-sticky] {
     position: sticky;
     inset-block-start: 0;
   }

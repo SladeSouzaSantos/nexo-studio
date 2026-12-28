@@ -3,12 +3,9 @@ import { SectionHeader } from '@/shared/ui/SectionHeader';
 
 export function FaqSection() {
   return (
-    <section id="faq" className="nexo-band" aria-labelledby="titulo-faq" aria-describedby="faq-disponibilidade" tabIndex={-1}>
+    <section id="faq" className="nexo-band" aria-labelledby="titulo-faq" tabIndex={-1}>
       <div className="nexo-container nexo-editorial-split">
-        <div>
-          <SectionHeader id="titulo-faq" title={faq.title} description={faq.description} />
-          <p className="nexo-faq-note" id="faq-disponibilidade">{faq.availability}</p>
-        </div>
+        <SectionHeader id="titulo-faq" title={faq.title} description={faq.description} />
         <div className="nexo-faq">
           {faq.items.map(({ title, description }) => (
             <details key={title}>

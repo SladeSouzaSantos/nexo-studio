@@ -1,6 +1,7 @@
 @import "tailwindcss" source("./");
 @import "./styles/nexo-tokens.css";
 @import "./styles/institucional.css";
+@import "./styles/orcamento.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
