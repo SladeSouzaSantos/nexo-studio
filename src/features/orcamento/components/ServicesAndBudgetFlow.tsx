@@ -44,6 +44,7 @@ export function ServicesAndBudgetFlow({ children }: { readonly children: ReactNo
   const current = useRef(state);
   const [announcement, setAnnouncement] = useState({ sequence: 0, text: '' });
   const [focusRequest, setFocusRequest] = useState<{ id: string } | null>(null);
+  const [serviceHighlighted, setServiceHighlighted] = useState(false);
 
   useLayoutEffect(() => {
     if (!focusRequest) return;
@@ -60,6 +61,7 @@ export function ServicesAndBudgetFlow({ children }: { readonly children: ReactNo
       setState(cleared);
       setAnnouncement({ sequence: 0, text: '' });
       setFocusRequest(null);
+      setServiceHighlighted(false);
     }
     window.addEventListener('pageshow', resetRestoredPage);
     return () => window.removeEventListener('pageshow', resetRestoredPage);
@@ -76,6 +78,7 @@ export function ServicesAndBudgetFlow({ children }: { readonly children: ReactNo
   }
 
   function changeField(field: QuoteField, value: string) {
+    if (field === 'tipoServico') setServiceHighlighted(false);
     const prior = current.current;
     const next = editQuote(prior, field, value);
     commit(next);
@@ -89,6 +92,7 @@ export function ServicesAndBudgetFlow({ children }: { readonly children: ReactNo
     const next = editQuote(prior, 'tipoServico', service);
     commit(next);
     if (window.location.hash !== '#orcamento') window.history.pushState(null, '', '#orcamento');
+    setServiceHighlighted(true);
     setFocusRequest({ id: 'titulo-orcamento' });
 
     const selected = NEXO_MESSAGES.NEXO_SERVICO_SELECIONADO;
@@ -131,6 +135,7 @@ export function ServicesAndBudgetFlow({ children }: { readonly children: ReactNo
   }
 
   function clearForm() {
+    setServiceHighlighted(false);
     commit(clearQuote(current.current));
     setFocusRequest({ id: 'tipoServico' });
     announce(`${NEXO_MESSAGES.NEXO_FORMULARIO_LIMPO.title}. ${NEXO_MESSAGES.NEXO_FORMULARIO_LIMPO.message}`);
@@ -144,6 +149,8 @@ export function ServicesAndBudgetFlow({ children }: { readonly children: ReactNo
       <QuoteWorkbench
         state={state}
         ready={hydrated}
+        serviceHighlighted={serviceHighlighted}
+        onClearServiceHighlight={() => setServiceHighlighted(false)}
         onChangeField={changeField}
         onSubmit={generateSummary}
         onClear={clearForm}

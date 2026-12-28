@@ -66,7 +66,7 @@ export function ThemeToggle() {
           fill="none"
           stroke="currentColor"
           strokeWidth="1.75"
-          className="shrink-0"
+          className="nexo-theme-icon shrink-0"
         >
           <circle cx="12" cy="12" r="9" />
           <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" />

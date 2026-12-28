@@ -13,7 +13,7 @@ export function SiteHeader() {
         <div className="nexo-container nexo-header-row">
           <a
             href="#conteudo-principal"
-            className="inline-flex min-h-11 items-center gap-2.5 rounded-control px-1 text-base font-bold tracking-tight text-foreground no-underline hover:text-brand-text"
+            className="nexo-transition inline-flex min-h-11 items-center gap-2.5 rounded-control px-1 text-base font-bold tracking-tight text-foreground no-underline hover:text-brand-text"
           >
             <span
               aria-hidden="true"

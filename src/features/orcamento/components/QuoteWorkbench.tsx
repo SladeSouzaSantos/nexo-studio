@@ -8,6 +8,8 @@ import { QuoteSummaryPanel } from './QuoteSummaryPanel';
 interface QuoteWorkbenchProps {
   readonly state: QuoteState;
   readonly ready: boolean;
+  readonly serviceHighlighted: boolean;
+  readonly onClearServiceHighlight: () => void;
   readonly onChangeField: (field: QuoteField, value: string) => void;
   readonly onSubmit: () => void;
   readonly onClear: () => void;
@@ -30,7 +32,16 @@ function Field({ field, error, children }: {
   );
 }
 
-export function QuoteWorkbench({ state, ready, onChangeField, onSubmit, onClear, onCopy }: QuoteWorkbenchProps) {
+export function QuoteWorkbench({
+  state,
+  ready,
+  serviceHighlighted,
+  onClearServiceHighlight,
+  onChangeField,
+  onSubmit,
+  onClear,
+  onCopy,
+}: QuoteWorkbenchProps) {
   const { fields, errors, summary } = state;
   const errorFields = quoteFieldOrder.filter(field => errors[field]);
   const privacy = NEXO_MESSAGES.NEXO_PRIVACIDADE_LOCAL;
@@ -105,7 +116,11 @@ export function QuoteWorkbench({ state, ready, onChangeField, onSubmit, onClear,
 
             <fieldset className="nexo-quote-fields" disabled={!ready}>
               <Field field="tipoServico" error={errors.tipoServico}>
-                <select {...control('tipoServico')}>
+                <select
+                  {...control('tipoServico')}
+                  data-highlighted={serviceHighlighted || undefined}
+                  onAnimationEnd={onClearServiceHighlight}
+                >
                   <option value="">{quoteFieldCopy.tipoServico.placeholder}</option>
                   {quoteServices.map(service => <option key={service} value={service}>{service}</option>)}
                 </select>

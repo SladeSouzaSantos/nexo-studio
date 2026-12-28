@@ -88,7 +88,7 @@ export function QuoteSummaryPanel({ state, onCopy }: { readonly state: QuoteStat
                 />
               </div>
             </>
-          ) : <pre className="nexo-summary-text" data-resumo>{summary.text}</pre>}
+          ) : <pre className="nexo-summary-text" data-resumo data-outdated={outdated || undefined}>{summary.text}</pre>}
 
           <p className="nexo-field-hint">{quoteCopy.summaryNotice}</p>
           <div className="nexo-quote-actions">
