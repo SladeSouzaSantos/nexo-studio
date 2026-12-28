@@ -50,6 +50,8 @@ Para evitar duplicação documental nesta primeira entrega (site institucional d
 
 *Design System e Tokens (Etapa 06 — aprovada em 2026-12-28):* a especificação de tokens primitivos, semânticos e de componentes (fonte única de verdade dos tokens Nexo Studio, `forced-colors` completo com estado ativo e fundos semânticos, validação matemática de 78 pares de contraste e integração proposta com Tailwind CSS 4 e Next.js 16) está em [01-pedido-orcamento-design-system.md](01-pedido-orcamento-design-system.md), com folha de tokens em [nexo-tokens.css](../design/nexo-tokens.css) e prévia visual local em [previa-nexo-studio.html](../design/previa-nexo-studio.html).
 
+*Arquitetura e plano incremental (Etapa 11 — aprovada em 2026-12-28):* a estrutura de módulos/componentes, configuração de `typecheck` e `ESLint` (`DEC-07`), fonte única de tokens/mensagens e plano em 4 incrementos estão em [01-pedido-orcamento-arquitetura.md](01-pedido-orcamento-arquitetura.md).
+
 ### Classificação das informações (confirmado × hipótese × pendência)
 
 - **Confirmado e aprovado (fontes locais + aprovações `DEC-01`–`DEC-07` em 2026-12-28):**
@@ -223,19 +225,25 @@ Para evitar duplicação documental nesta primeira entrega (site institucional d
 
 ### Linha de base verificada (somente leitura)
 
-- **Revisão Git:** branch `dev`, último commit `d9cf7d5`, com alterações locais preservadas (`AGENTS.md` com blocos automáticos do Next.js 16.5.3, `.gitignore`, `src/app/page.tsx` e `package-lock.json`).
+- **Revisão Git consolidada antes do Incremento 1 (branch `dev`):**
+  - `b691ae0` — `chore(deps): versiona lockfile, regras de gitignore e ajustes locais pos-instalacao`
+  - `baa64b2` — `chore(contexto): integra repoctx v0.10.0 como verificador complementar opcional`
+  - `69acd54` — `docs(specs): registra versoes instaladas e evidencias do experimento repoctx na f01`
+  - `ee3c3de` — `fix(qa): endurece validacao json, confinamento de caminho e completude no verificador repoctx`
+  - `8d07121` — `docs(contexto): define repoctx como provedor preferencial no windows e atualiza skill local`
 - **Ambiente local verificado:** Windows AMD64, Node.js `v24.24.0`, npm `11.21.3`, Python `3.13.17`.
-- **Dependências efetivamente instaladas (`node_modules/` + `package-lock.json` em 2026-12-28):**
+- **Dependências efetivamente instaladas antes do Incremento 1 (`node_modules/` + `package-lock.json` em 2026-12-28):**
   - `next@16.5.3`, `react@19.3.1`, `react-dom@19.3.1`, `typescript@5.9.3`
   - `tailwindcss@4.3.5`, `@tailwindcss/postcss@4.3.5`, `postcss@8.5.35`
   - `@types/react@19.3.4`, `@types/react-dom@19.3.0`, `@types/node@24.19.5`
 - **`node padrao-frontend/qa/verificar.mjs`:** passou na linha de base documental (`OK · 13 pares de prompts · 6 mensagens · 36 pares de contraste. Revisão manual pendente para o produto.`).
-- **`node padrao-frontend/qa/verificar-contexto.mjs`:** `Contexto técnico: pendente · Contextify init (recomendado) após revisar o projeto e aprovar o diff. Nenhum arquivo foi modificado.`
-- **Decisão registrada sobre Contextify 0.3.5 (aprovada em 2026-12-28):** não inicializar o Contextify no Windows nativo enquanto persistir a incompatibilidade upstream em `ctxlib.py` (`os.path.join` gerando `\` recusado por `safe_path`). Scripts upstream e hashes de integridade preservados sem alteração e sem hooks.
-- **Experimento independente com RepoCtx `v0.10.0` (Windows AMD64, 2026-12-28):**
-  - Binário nativo validado isoladamente (`SHA256 = 0653250d980696a4e97357737a1049d8383aecdc5e78275ae77aaff85387dd28`), bateria `T-R01`–`T-R08` executada em clone temporário fora do workspace com aprovação em execução nativa sem WSL, detecção de manifest/scripts/10 deps, preservação byte a byte das 43 linhas de `AGENTS.md`, detecção de comando fantasma e caminho obsoleto (inclusive incremental via `--since HEAD`).
-  - Auditoria somente leitura no projeto principal (`repoctx audit . --check --json`): `score 100/100`, `passed: true`, `paths: all referenced paths exist`, `commands: no repoctx markers; commands check skipped`.
-  - Skill adaptada instalada em `.agents/skills/repoctx/` (`LICENSE`, `ORIGEM.md`, `SKILL.md` em pt-BR). Nenhuma escrita aplicada a `AGENTS.md` nem a `verificar-contexto.mjs` (aguardando aprovação explícita).
+- **Integração efetiva do RepoCtx `v0.10.0` (Windows AMD64, 2026-12-28):**
+  - Provedor preferencial de verificação de contexto técnico no Windows via `npm run qa:contexto:repoctx` (`padrao-frontend/qa/verificar-contexto-repoctx.mjs`), executável isolado não versionado em `.tools/repoctx.exe` (ou `REPOCTX_BIN`) com validação SHA-256 (`0653250d980696a4e97357737a1049d8383aecdc5e78275ae77aaff85387dd28`) e Skill adaptada em `.agents/skills/repoctx/`.
+  - **Auditoria do projeto principal (`8d07121`):** `auditoria aprovada · AGENTS.md íntegro e completo (score 100/100; 6 commands claimed; all referenced paths exist; completude 6/6 comando(s) do manifest; binário repoctx_windows_amd64.exe verificado via SHA-256)`.
+  - **Suíte de regressão versionada (`node padrao-frontend/qa/testar-contexto-repoctx.mjs`):** **8/8 cenários aprovados** (binário indisponível, hash SHA-256 inválido, JSON inesperado/incompleto, ausência de marcadores → auditoria parcial, caminhos fora do repositório incluindo relativo/absoluto/junction, comando fantasma, comando novo não documentado e repositório íntegro).
+- **Histórico preservado (Contextify 0.3.5 e experimento inicial — registros anteriores):**
+  - *[Histórico · pré-integração `d9cf7d5`]* `node padrao-frontend/qa/verificar-contexto.mjs` reportou `Contexto técnico: pendente · Contextify init (recomendado) após revisar o projeto e aprovar o diff. Nenhum arquivo foi modificado.` Contextify 0.3.5 foi mantido como ferramenta opcional preservando scripts, hashes e `qa:contexto`, sem inicializar no Windows nativo devido à incompatibilidade upstream em `ctxlib.py` (`os.path.join` gerando `\` recusado por `safe_path`).
+  - *[Histórico · experimento inicial em `d9cf7d5`]* Bateria `T-R01`–`T-R08` em clone temporário validou execução nativa no Windows sem WSL, preservação byte a byte das 43 linhas iniciais de `AGENTS.md` e auditoria somente leitura com `score 100/100` (`commands check skipped` antes da inclusão dos marcadores).
 
 ### Avaliação de Contextify e MCPs disponíveis
 
