@@ -40,7 +40,7 @@ Esta cópia adapta a Skill oficial do **RepoCtx `v0.10.0`** (SrIruma, licença M
    Em revisões incrementais: `npm run qa:contexto:repoctx -- --since <rev>`.
    *Importante:* quando `AGENTS.md` contiver referências a `node_modules/` (blocos gerados pelo Next.js), execute `npm install` antes da auditoria.
 2. **Inspeção somente leitura de manifests (após validar SHA-256 do binário):**
-   `.\.tools\repoctx.exe info . --json` (ou `"$env:REPOCTX_BIN" info . --json`) — confirma manifests detectados (`package.json`), gerenciador de pacotes, scripts e dependências sem alterar arquivos.
+   `.\.tools\repoctx.exe info . --json` (ou `& $env:REPOCTX_BIN info . --json` no PowerShell) — confirma manifests detectados (`package.json`), gerenciador de pacotes, scripts e dependências sem alterar arquivos.
 3. **Prévia antes de qualquer escrita:**
    `.\.tools\repoctx.exe generate . --dry-run` — confirma se o arquivo possui marcadores `<!-- repoctx:start -->` / `<!-- repoctx:end -->` e se seria atualizado. Como o `--dry-run` do RepoCtx `v0.10.0` não exibe o diff linha a linha, gere o diff em uma cópia temporária e apresente-o à pessoa antes de solicitar autorização para executar a escrita.
 4. **Escrita somente após aprovação do diff:**
