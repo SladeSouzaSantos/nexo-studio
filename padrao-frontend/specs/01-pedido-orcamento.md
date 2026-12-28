@@ -44,6 +44,8 @@ Para evitar duplicação documental nesta primeira entrega (site institucional d
 
 *UX Writing e catálogo de mensagens (Etapa 03):* o catálogo JSON validável está em [01-pedido-orcamento-mensagens.pt-BR.json](01-pedido-orcamento-mensagens.pt-BR.json) e os rótulos, textos auxiliares, modelo do resumo e orientações assistivas estão em [01-pedido-orcamento-ux-writing.md](01-pedido-orcamento-ux-writing.md).
 
+*Copywriting institucional e quadro de provas (Etapa 04 — aprovada em 2026-12-28):* o conteúdo publicável completo da Nexo Studio (Versão A refinada, com natureza demonstrativa explícita desde a abertura) e as notas internas de produto (incluindo a exigência de verificação prévia das alegações de desempenho, acessibilidade e comportamento funcional antes de qualquer publicação) estão em [01-pedido-orcamento-copy.md](01-pedido-orcamento-copy.md).
+
 ### Classificação das informações (confirmado × hipótese × pendência)
 
 - **Confirmado e aprovado (fontes locais + aprovações `DEC-01`–`DEC-07` em 2026-12-28):**
