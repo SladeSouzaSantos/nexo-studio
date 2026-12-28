@@ -2,7 +2,7 @@
 name: repoctx
 description: "Verificar e manter sincronizadas as seções derivadas do código em AGENTS.md (comandos, módulos e dependências) usando o CLI nativo RepoCtx v0.10.0, detectando comandos fantasma e caminhos obsoletos sem alterar instruções humanas ou blocos gerados pelo Next.js."
 license: MIT
-compatibility: "Requer o executável nativo repoctx (v0.10.0 testado no Windows AMD64 sem WSL) em projetos com manifest (ex.: package.json). Uso opcional e condicionado à aprovação explícita antes de operações de escrita."
+compatibility: "Requer o executável nativo repoctx v0.10.0 em .tools/repoctx.exe (Windows), .tools/repoctx (POSIX) ou via variável REPOCTX_BIN, com validação SHA-256 obrigatória antes da execução. Não presume instalação no PATH global."
 metadata:
   version: "0.10.0"
   upstream: "https://github.com/SrIruma/repoctx"
@@ -33,16 +33,18 @@ Esta cópia adapta a Skill oficial do **RepoCtx `v0.10.0`** (SrIruma, licença M
 
 ## Fluxo de trabalho recomendado
 
+> **Localização e integridade do executável (não presumir PATH global):** utilize sempre `.tools/repoctx.exe` (Windows), `.tools/repoctx` (POSIX) ou o caminho definido na variável de ambiente `REPOCTX_BIN`. Antes de executar diretamente o binário, confirme o SHA-256 oficial da release `v0.10.0` (registrado em [ORIGEM.md](ORIGEM.md)). O comando `npm run qa:contexto:repoctx` já executa essa verificação automaticamente.
+
 1. **Auditoria complementar somente leitura (recomendado no projeto):**
-   `npm run qa:contexto:repoctx` (executa `node padrao-frontend/qa/verificar-contexto-repoctx.mjs`, validando o SHA-256 de `.tools/repoctx.exe` ou `REPOCTX_BIN` e diferenciando `ferramenta indisponível`, `verificação dispensada`, `auditoria parcial`, `divergência` e `auditoria aprovada`).
+   `npm run qa:contexto:repoctx` (executa `node padrao-frontend/qa/verificar-contexto-repoctx.mjs`, validando o SHA-256 de `.tools/repoctx.exe` ou `REPOCTX_BIN`, restringindo `--file` ao repositório, verificando o contrato JSON completo, checando completude de scripts via `info --json` e diferenciando `ferramenta indisponível`, `verificação dispensada`, `auditoria parcial`, `divergência` e `auditoria aprovada`).
    Em revisões incrementais: `npm run qa:contexto:repoctx -- --since <rev>`.
    *Importante:* quando `AGENTS.md` contiver referências a `node_modules/` (blocos gerados pelo Next.js), execute `npm install` antes da auditoria.
-2. **Inspeção somente leitura de manifests:**
-   `repoctx info . --json` — confirma manifests detectados (`package.json`), gerenciador de pacotes, scripts e dependências sem alterar arquivos.
+2. **Inspeção somente leitura de manifests (após validar SHA-256 do binário):**
+   `.\.tools\repoctx.exe info . --json` (ou `"$env:REPOCTX_BIN" info . --json`) — confirma manifests detectados (`package.json`), gerenciador de pacotes, scripts e dependências sem alterar arquivos.
 3. **Prévia antes de qualquer escrita:**
-   `repoctx generate . --dry-run` — confirma se o arquivo possui marcadores `<!-- repoctx:start -->` / `<!-- repoctx:end -->` e se seria atualizado. Como o `--dry-run` do RepoCtx `v0.10.0` não exibe o diff linha a linha, gere o diff em uma cópia temporária e apresente-o à pessoa antes de solicitar autorização para executar `repoctx generate .`.
+   `.\.tools\repoctx.exe generate . --dry-run` — confirma se o arquivo possui marcadores `<!-- repoctx:start -->` / `<!-- repoctx:end -->` e se seria atualizado. Como o `--dry-run` do RepoCtx `v0.10.0` não exibe o diff linha a linha, gere o diff em uma cópia temporária e apresente-o à pessoa antes de solicitar autorização para executar a escrita.
 4. **Escrita somente após aprovação do diff:**
-   Com autorização explícita, execute `repoctx generate . --file AGENTS.md` e confirme em seguida com `npm run qa:contexto:repoctx` e `git diff AGENTS.md`.
+   Com autorização explícita e após validar a integridade do binário, execute `.\.tools\repoctx.exe generate . --file AGENTS.md` e confirme em seguida com `npm run qa:contexto:repoctx` e `git diff AGENTS.md`.
 
 ## Regras operacionais
 
